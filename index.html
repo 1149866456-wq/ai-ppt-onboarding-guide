@@ -1119,13 +1119,13 @@
         <div class="brand-icon">PPT</div>
         <div>
           <div class="brand-title" id="appTitle">AI PPT 学员入营一步步操作指引</div>
-          <div class="brand-sub">在线实时更新版 · 完整 24 张高清实操图 · 自动保存进度</div>
+          <div class="brand-sub">在线实时更新版 · 完整 26 张高清实操图 · 自动保存进度</div>
         </div>
       </div>
 
       <div class="topbar-actions">
         <div class="progress-pill">
-          <span>总进度 <strong id="progressText">0/9</strong></span>
+          <span>总进度 <strong id="progressText">0/10</strong></span>
           <div class="progress-bar-mini">
             <div class="progress-bar-mini-fill" id="progressBar"></div>
           </div>
@@ -1148,7 +1148,7 @@
 
       <div class="phase-label">
         <span>阶段二 · 电脑环境准备</span>
-        <span id="phase2Count">0/5</span>
+        <span id="phase2Count">0/6</span>
       </div>
       <ul class="step-nav-list" id="phase2Nav"></ul>
 
@@ -1204,7 +1204,7 @@
   <div class="toast" id="toast">已复制到剪贴板</div>
 
   <script>
-    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png"};
+    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg"};
 
     /**
      * ============================================================
@@ -1223,6 +1223,7 @@
       twoFaUrl: "https://2fa.fun/",
       geminiUrl: "https://gemini.google.com/",
       wechatBridgeUrl: "https://github.com/freestylefly/WeChatBridge",
+      antigravityUrl: "https://antigravity.google/",
       assistantName: "家铭",
       mentorName: "易燃",
       deliveryGroupName: "交付小群"
@@ -1690,31 +1691,93 @@
       {
         id: 6,
         phase: 2,
-        shortTitle: "PPT 资料包导入 Gemini",
-        navTag: "易燃哥直播教学 + 创赛实操",
-        title: "第六步：将 PPT 制作资料包导入 Gemini（易燃哥直播教学）",
-        summary: "后续周一晚上或周二晚上，带教老师【易燃哥】会开直播手把手带大家将 PPT 制作资料包导入 Gemini，并现场演示「创赛 PPT」完整制作流程实操！",
-        guides: [
-          "先务必确保前面的第 1 ~ 5 步全部准备就绪（特别是网络环境、Gemini 登录与微信流安装），方便直播时直接同步实操。",
-          "留意群内直播通知：后续 <strong>周一晚上或周二晚上</strong>，【易燃哥】会开直播统一教学如何将专属 PPT 制作资料包导入 Gemini。",
-          "本次直播还将同步带来 <strong>「创赛 PPT」完整制作流程实操演示</strong>，建议提前打开电脑与 Gemini 跟着直播一步步操作！",
-          "导入完成后做一次测试，确认 Gemini 能正确调用资料包里的框架与排版规范。"
-        ],
-        callout: {
-          type: "warning",
-          text: "📢 直播预告：后续【周一晚上或周二晚上】易燃哥将开播教学「资料包导入 Gemini」+「创赛 PPT 制作流程实操」，请大家提前把前 5 步电脑环境全部配好，别错过直播！"
+        shortTitle: "下载并登录「谷歌反重力」",
+        navTag: "WorkBuddy 下载 + 虚拟网卡",
+        title: "第六步：下载并登录谷歌反重力（Google Antigravity）",
+        summary: "先复制下方提示词让 WorkBuddy 按你的电脑系统自动下载安装谷歌反重力，再在 Clash Verge 开启「虚拟网卡模式（TUN）」即可顺利登录使用！",
+        promptBox: {
+          label: "👇 第一步下载安装：一键复制下方提示词，直接发给 WorkBuddy",
+          content: "根据我的电脑情况 帮我下载最新的谷歌反重力：https://antigravity.google/"
         },
+        resources: [
+          {
+            name: "🚀 Google Antigravity（反重力）官网",
+            desc: CONFIG.antigravityUrl,
+            url: CONFIG.antigravityUrl,
+            btnText: "打开反重力官网 →",
+            copyUrl: true,
+            highlight: true
+          }
+        ],
+        substeps: [
+          {
+            code: "STEP 1",
+            title: "让 WorkBuddy 按你的电脑系统自动下载并安装反重力",
+            items: [
+              "点击上方黑色指令框里的「一键复制指令」，直接粘贴发给 <strong>WorkBuddy</strong>。",
+              "WorkBuddy 会自动识别你的电脑系统（Mac Apple Silicon / Intel 或 Windows x64），下载并安装最新版的 Google Antigravity（谷歌反重力）。"
+            ]
+          },
+          {
+            code: "STEP 2",
+            title: "在 Clash Verge 切换到「虚拟网卡模式」",
+            items: [
+              "安装完成后、准备打开谷歌反重力登录前，先切回 <strong>Clash Verge</strong> 左侧菜单的 <span class='kbd-tag'>首页</span>。",
+              "在下方“网络设置”卡片中，点击右侧的 <span class='kbd-tag'>虚拟网卡模式</span> 标签（此时节点保持为洛杉矶节点）。"
+            ],
+            images: [
+              { key: "ag_01", caption: "图 1：在 Clash Verge 首页「网络设置」中点击「虚拟网卡模式」（点击可放大）" }
+            ]
+          },
+          {
+            code: "STEP 3",
+            title: "安装并开启虚拟网卡开关，随后打开反重力登录",
+            items: [
+              "第一次使用虚拟网卡模式时，软件会弹出提示需要下载/安装虚拟网卡组件，按弹窗引导完成安装（如弹出电脑密码授权框输入开机密码即可）。",
+              "安装完成后，把下方 <span class='kbd-tag'>虚拟网卡模式</span> 右侧的开关拨成<strong>蓝色开启状态</strong>（出现“TUN 模式已启用”提示）。",
+              "此时打开刚刚装好的 <strong>Google Antigravity（谷歌反重力）</strong>，使用第 4 步准备好的 Google 账号即可顺利登录使用！"
+            ],
+            noteType: "warn",
+            note: "⚠️ 登录关键：如果不开启 Clash Verge 的「虚拟网卡模式（TUN）」，桌面端应用可能无法顺利连上 Google 登录服务器；务必先看到虚拟网卡开关变蓝开启后再登录反重力！",
+            images: [
+              { key: "ag_02", caption: "图 2：首次按提示下载完虚拟网卡后，将下方「虚拟网卡模式」开关拨为蓝色开启（点击可放大）" }
+            ]
+          }
+        ],
         checks: [
-          "已确认前 5 步电脑环境准备完毕，等待/已参加易燃哥直播教学",
-          "已将 PPT 制作资料包成功导入 Gemini，并熟悉创赛 PPT 实操流程"
+          "已通过 WorkBuddy（或官网）完成 Google Antigravity 电脑端下载安装",
+          "已在 Clash Verge 中下载并开启「虚拟网卡模式」（蓝色开启）",
+          "已成功打开并登录 Google Antigravity（谷歌反重力）"
         ]
       },
       {
         id: 7,
+        phase: 2,
+        shortTitle: "PPT 资料包导入 Gemini",
+        navTag: "易燃哥直播教学 + 创赛实操",
+        title: "第七步：将 PPT 制作资料包导入 Gemini（易燃哥直播教学）",
+        summary: "后续周一晚上或周二晚上，带教老师【易燃哥】会开直播手把手带大家将 PPT 制作资料包导入 Gemini，并现场演示「创赛 PPT」完整制作流程实操！",
+        guides: [
+          "先务必确保前面的第 1 ~ 6 步全部准备就绪（特别是网络环境、Gemini 登录、微信流与谷歌反重力），方便直播时直接同步实操。",
+          "留意群内直播通知：后续 <strong>周一晚上或周二晚上</strong>，【易燃哥】会开直播统一教学如何将专属 PPT 制作资料包导入 Gemini。",
+          "本次直播还将同步带来 <strong>「创赛 PPT」完整制作流程实操演示</strong>，建议提前打开电脑与工具跟着直播一步步操作！",
+          "导入完成后做一次测试，确认 Gemini 能正确调用资料包里的框架与排版规范。"
+        ],
+        callout: {
+          type: "warning",
+          text: "📢 直播预告：后续【周一晚上或周二晚上】易燃哥将开播教学「资料包导入 Gemini」+「创赛 PPT 制作流程实操」，请大家提前把前 6 步电脑环境全部配好，别错过直播！"
+        },
+        checks: [
+          "已确认前 6 步电脑环境准备完毕，等待/已参加易燃哥直播教学",
+          "已将 PPT 制作资料包成功导入 Gemini，并熟悉创赛 PPT 实操流程"
+        ]
+      },
+      {
+        id: 8,
         phase: 3,
         shortTitle: "进至少 10 个 PPT 接单群",
         navTag: "不够找助理家铭",
-        title: "第七步：确保进入至少 10 个 PPT 接单群",
+        title: "第八步：确保进入至少 10 个 PPT 接单群",
         summary: "接单量取决于渠道覆盖面，请先确认自己微信里至少已经加入了 10 个 PPT 接单群。",
         guides: [
           "清点自己微信里目前已加入的 PPT 接单群数量。",
@@ -1732,11 +1795,11 @@
         ]
       },
       {
-        id: 8,
+        id: 9,
         phase: 3,
         shortTitle: "清晰 AI PPT 制作流程",
         navTag: "交付小群对接",
-        title: "第八步：清晰掌握一单 AI PPT 的制作流程",
+        title: "第九步：清晰掌握一单 AI PPT 的制作流程",
         summary: "在交付小群内与老师对齐，把从拿到需求到输出成品的完整 AI PPT 制作步骤彻底跑通。",
         guides: [
           `前往【${CONFIG.deliveryGroupName}】主动对接老师，学习标准的一单 AI PPT 完整制作流程。`,
@@ -1753,11 +1816,11 @@
         ]
       },
       {
-        id: 9,
+        id: 10,
         phase: 3,
         shortTitle: "清楚 PPT 商单接单过程",
         navTag: "交付小群对接",
-        title: "第九步：清楚每个 PPT 商单的接单过程",
+        title: "第十步：清楚每个 PPT 商单的接单过程",
         summary: "在交付小群对接并吃透每个 PPT 商单从看单、沟通、确认到结款的全流程规范。",
         guides: [
           `在【${CONFIG.deliveryGroupName}】中对接学习每个 PPT 商单的标准接单过程。`,
@@ -1775,7 +1838,7 @@
       }
     ];
 
-    const STORAGE_KEY = "ai_ppt_onboarding_state_v4";
+    const STORAGE_KEY = "ai_ppt_onboarding_state_v5";
 
     function loadState() {
       try {
@@ -2160,7 +2223,7 @@
     function changeGroupCount(delta) {
       state.groupCount = Math.max(0, (state.groupCount || 0) + delta);
       if (state.groupCount >= 10) {
-        state.checks["7_0"] = true;
+        state.checks["8_0"] = true;
       }
       saveState();
       renderAll();
