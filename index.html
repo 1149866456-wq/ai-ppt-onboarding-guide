@@ -1222,6 +1222,7 @@
       googleLoginUrl: "https://accounts.google.com/",
       twoFaUrl: "https://2fa.fun/",
       geminiUrl: "https://gemini.google.com/",
+      wechatBridgeUrl: "https://github.com/freestylefly/WeChatBridge",
       assistantName: "家铭",
       mentorName: "易燃",
       deliveryGroupName: "交付小群"
@@ -1608,11 +1609,20 @@
         shortTitle: "安装与使用「微信流」",
         navTag: "提示词 + 5 张实操图",
         title: "第五步：安装并使用 WeChatBridge（微信流）",
-        summary: "先用下方提示词让 WorkBuddy 自动去 GitHub 下载安装 WeChatBridge（微信流），再跟着内置的 5 张实操图学会一键把微信聊天记录打包成 Zip 喂给 AI！",
+        summary: "先用下方提示词让 WorkBuddy 直接前往指定 GitHub 仓库下载并安装 WeChatBridge（微信流），再跟着内置的 5 张实操图学会一键把微信聊天记录打包成 Zip 喂给 AI！",
         promptBox: {
           label: "👇 第一步安装：一键复制下方专属提示词，直接发给 WorkBuddy（请保持网络环境开启）",
-          content: "请根据我的网络环境，帮我去GitHub上面搜索、下载并安装、WeChatBridge（微信流）这个APP。安装完后，帮我检查我能否正常使用这个软件。"
+          content: "请根据我的网络环境，直接前往 https://github.com/freestylefly/WeChatBridge 下载并安装 WeChatBridge（微信流）这个APP。安装完后，帮我检查我能否正常使用这个软件。"
         },
+        resources: [
+          {
+            name: "📦 WeChatBridge（微信流）GitHub 下载地址",
+            desc: CONFIG.wechatBridgeUrl,
+            url: CONFIG.wechatBridgeUrl,
+            btnText: "打开 GitHub 下载页 →",
+            copyUrl: true
+          }
+        ],
         substeps: [
           {
             code: "使用 STEP 1",
