@@ -796,12 +796,128 @@
       color: #1e40af;
     }
 
+    /* 点击即复制文本框（网址 / 提示词 / 行内文本） */
+    .copy-url-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1.5px dashed #93c5fd;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: all;
+    }
+
+    .copy-url-box:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .copy-url-box.copied {
+      background: var(--success-soft);
+      border-color: var(--success);
+      border-style: solid;
+    }
+
+    .copy-url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: #0f172a;
+      word-break: break-all;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .copy-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .copy-url-box.copied .copy-badge {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .copy-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      margin: 2px 2px;
+      border-radius: 6px;
+      background: #eff6ff;
+      border: 1px dashed #60a5fa;
+      color: #1d4ed8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      word-break: break-all;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+
+    .copy-inline:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+
+    .copy-inline.copied {
+      background: var(--success-soft);
+      border-color: var(--success);
+      border-style: solid;
+      color: #047857;
+    }
+
+    .copy-inline-tip {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+      user-select: none;
+    }
+
+    .resource-footer-link {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .resource-footer-link:hover {
+      color: var(--primary);
+    }
+
     /* 可复制指令块 */
     .prompt-box {
       background: #0f172a;
       color: #e2e8f0;
       border-radius: var(--radius-md);
       padding: 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .prompt-box:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.18);
+    }
+
+    .prompt-box.copied {
+      border-color: var(--success);
+      background: #062c22;
     }
 
     .prompt-header {
@@ -815,11 +931,33 @@
       flex-wrap: wrap;
     }
 
+    .prompt-copy-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #2563eb;
+      color: #fff;
+      user-select: none;
+    }
+
+    .prompt-box.copied .prompt-copy-tag {
+      background: var(--success);
+    }
+
     .prompt-text {
-      font-size: 13.5px;
-      line-height: 1.7;
+      font-size: 13.8px;
+      line-height: 1.75;
       white-space: pre-wrap;
       color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    .prompt-box.copied .prompt-text {
+      border-color: rgba(16, 185, 129, 0.7);
     }
 
     /* 接单群计数器 */
@@ -1348,7 +1486,7 @@
             code: "STEP 1",
             title: "点击专属链接注册账号",
             items: [
-              `在浏览器打开专属注册链接：<a href="${CONFIG.networkRegisterUrl}" target="_blank" rel="noopener noreferrer">${CONFIG.networkRegisterUrl}</a>`,
+              `点击下方网址复制并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.networkRegisterUrl}', '专属注册网址已复制！')">${CONFIG.networkRegisterUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
               "<strong>用户名/昵称</strong>：随便填一个好记的英文或拼音",
               "<strong>邮箱</strong>：填你常用的邮箱（推荐 QQ 邮箱）",
               "<strong>验证码</strong>：先点右侧 <span class='kbd-tag'>获取</span> 按钮，再去邮箱找验证码填入（没收到请翻一下垃圾箱）",
@@ -1443,7 +1581,7 @@
             code: "STEP 8",
             title: "检测 IP 纯净度（验证配置成功）",
             items: [
-              `打开浏览器，访问检测网站：<a href="${CONFIG.ipCheckUrl}" target="_blank" rel="noopener noreferrer">${CONFIG.ipCheckUrl}</a>`,
+              `点击复制检测网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.ipCheckUrl}', 'IP 检测网址已复制！')">${CONFIG.ipCheckUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
               "确认顶部停留在「Claude AI IP 检测」，等待几秒加载完成后重点看两个指标：",
               "① <strong>Claude 支持地区</strong>：显示绿色 <span class='kbd-tag'>正常</span>（地区为 United States 美国）；",
               "② <strong>CLAUDE AI 信任评分</strong>：<strong>大于 80 分</strong>即可正常稳定使用。"
@@ -1510,7 +1648,7 @@
             code: "前置购买",
             title: "通过专属渠道购买 Gemini 账号",
             items: [
-              `打开 Gemini 账号购买渠道：<a href="${CONFIG.geminiBuyUrl}" target="_blank" rel="noopener noreferrer">${CONFIG.geminiBuyUrl}</a>`,
+              `点击复制 Gemini 账号购买网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.geminiBuyUrl}', 'Gemini 购买渠道网址已复制！')">${CONFIG.geminiBuyUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
               "购买完成后，妥善保存发货给你的 <strong>4 项账号信息</strong>（谷歌邮箱、谷歌密码、辅助邮箱、2FA 密钥），对照上方表格进行下面 7 步登录。"
             ],
             noteType: "tip",
@@ -1521,7 +1659,7 @@
             title: "输入谷歌邮箱",
             items: [
               "确认第三步的网络环境已开启（洛杉矶节点），建议打开 Chrome 浏览器的<strong>无痕模式（隐身窗口）</strong>以避免账号冲突。",
-              `访问 <a href="${CONFIG.googleLoginUrl}" target="_blank" rel="noopener noreferrer">accounts.google.com</a>，在输入框填入你收到的第 1 项 <strong>谷歌邮箱</strong>，点击右下角 <span class='kbd-tag'>下一步</span>。`
+              `点击复制登录网址粘贴到无痕窗口打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.googleLoginUrl}', 'Google 登录网址已复制！')">${CONFIG.googleLoginUrl} <span class="copy-inline-tip">📋 点击复制</span></span>，填入第 1 项 <strong>谷歌邮箱</strong>，点击右下角 <span class='kbd-tag'>下一步</span>。`
             ],
             images: [
               { key: "gem_01", caption: "图 1：在无痕窗口输入谷歌邮箱并点击「下一步」（点击可放大）" }
@@ -1561,7 +1699,7 @@
             code: "第 5 步",
             title: "在在线 2FA 工具中填入密钥",
             items: [
-              `新建一个浏览器标签页，打开在线 2FA 工具网站：<a href="${CONFIG.twoFaUrl}" target="_blank" rel="noopener noreferrer">https://2fa.fun</a>`,
+              `新建标签页，点击复制在线 2FA 网址打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.twoFaUrl}', '2fa.fun 网址已复制！')">${CONFIG.twoFaUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
               "① 将你收到的第 4 项 <strong>2FA 密钥（F2A 码）</strong>粘贴到上方输入框中；",
               "② 点击蓝色的 <span class='kbd-tag'>获取验证码</span> 按钮。"
             ],
@@ -1589,7 +1727,7 @@
               "① 将复制好的 6 位数字粘贴到「输入验证码」框内；",
               "② 个人常用设备可勾选「在此设备上不再询问」；",
               "③ 点击 <span class='kbd-tag'>下一步</span>，即可登录成功！",
-              `登录成功后，打开 <a href="${CONFIG.geminiUrl}" target="_blank" rel="noopener noreferrer">gemini.google.com</a>，随便发一句“你好”测试，确认能正常回复。`
+              `登录成功后，点击复制 Gemini 官网打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.geminiUrl}', 'Gemini 官网网址已复制！')">${CONFIG.geminiUrl} <span class="copy-inline-tip">📋 点击复制</span></span>，随便发一句“你好”测试，确认能正常回复。`
             ],
             noteType: "tip",
             note: "🛡️ 常见问题与安全建议：① 提示验证码无效？检查 2FA 密钥前后是否多出空格或换行，以及是否快到 30 秒倒计时归零；② 长期自用账号建议后续绑定手机端官方 Google Authenticator；③ 请妥善保管密码与 2FA 密钥，切勿转发泄露。",
@@ -1890,6 +2028,24 @@
       }
     }
 
+    function copyEl(el, text, successMsg) {
+      copyText(text, successMsg || "已复制到剪贴板！");
+      if (!el) return;
+      el.classList.add("copied");
+      const badge = el.querySelector(".copy-badge, .copy-inline-tip, .prompt-copy-tag");
+      let prevText = "";
+      if (badge) {
+        if (!badge.dataset.origText) badge.dataset.origText = badge.textContent;
+        prevText = badge.dataset.origText;
+        badge.textContent = "✓ 已复制";
+      }
+      clearTimeout(el.__copyTimer);
+      el.__copyTimer = setTimeout(() => {
+        el.classList.remove("copied");
+        if (badge && prevText) badge.textContent = prevText;
+      }, 1600);
+    }
+
     function fallbackCopy(text, successMsg) {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -1998,17 +2154,19 @@
         const items = step.resources.map((r, idx) => `
           <div class="resource-card ${r.highlight ? "highlight" : ""}">
             <div class="resource-name">${r.name}</div>
-            <div class="resource-desc">${r.desc}</div>
+            <div class="copy-url-box" title="点击直接复制网址" onclick="copyResourceEl(this, ${step.id}, ${idx})">
+              <span class="copy-url-text">${r.url}</span>
+              <span class="copy-badge">📋 点击复制</span>
+            </div>
             <div class="resource-actions">
-              <a class="btn btn-primary" style="padding:6px 12px; font-size:12.5px" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.btnText}</a>
-              ${r.copyUrl ? `<button class="btn btn-outline" style="padding:6px 10px; font-size:12px" onclick="copyResourceUrl(${step.id}, ${idx})">复制网址</button>` : ""}
+              <a class="resource-footer-link" href="${r.url}" target="_blank" rel="noopener noreferrer">或者点此直接在新标签打开 ↗</a>
             </div>
           </div>
         `).join("");
 
         resourcesHtml = `
           <div>
-            <div class="section-title">🔗 核心网址与直达入口</div>
+            <div class="section-title">📋 核心网址（点击下方文本框即可一键复制）</div>
             <div class="resource-grid">${items}</div>
           </div>
         `;
@@ -2098,10 +2256,10 @@
       let promptHtml = "";
       if (step.promptBox) {
         promptHtml = `
-          <div class="prompt-box">
+          <div class="prompt-box" title="点击整段文本即可一键复制" onclick="copyPromptEl(this, ${step.id})">
             <div class="prompt-header">
               <span>${step.promptBox.label}</span>
-              <button class="btn btn-primary" style="padding:5px 10px; font-size:12px" onclick="copyPrompt(${step.id})">一键复制指令</button>
+              <span class="prompt-copy-tag">📋 点击下方文本即可复制</span>
             </div>
             <div class="prompt-text">${step.promptBox.content}</div>
           </div>
@@ -2200,17 +2358,17 @@
       `;
     }
 
-    function copyResourceUrl(stepId, idx) {
+    function copyResourceEl(el, stepId, idx) {
       const step = STEPS.find((s) => s.id === stepId);
       if (step && step.resources && step.resources[idx]) {
-        copyText(step.resources[idx].url, "网址已复制！");
+        copyEl(el, step.resources[idx].url, "网址已复制，可直接去浏览器粘贴！");
       }
     }
 
-    function copyPrompt(stepId) {
+    function copyPromptEl(el, stepId) {
       const step = STEPS.find((s) => s.id === stepId);
       if (step && step.promptBox) {
-        copyText(step.promptBox.content, "已复制 WorkBuddy 指令，快去粘贴发送吧！");
+        copyEl(el, step.promptBox.content, "指令已复制，直接粘贴发给 WorkBuddy 即可！");
       }
     }
 
