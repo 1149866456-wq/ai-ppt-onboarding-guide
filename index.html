@@ -1356,6 +1356,7 @@
       uuRemoteUrl: "https://uuyc.163.com/",
       networkRegisterUrl: "https://feifeigo.us/auth/register?code=4d622969ef",
       ipCheckUrl: "https://ip.net.coffee/claude/",
+      clashMetaAndroidUrl: "https://github.com/MetaCubeX/ClashMetaForAndroid/releases",
       geminiBuyUrl: "https://hongyuhub.com?from=53272",
       googleLoginUrl: "https://accounts.google.com/",
       twoFaUrl: "https://2fa.fun/",
@@ -1547,9 +1548,9 @@
         id: 4,
         phase: 2,
         shortTitle: "部署好网络环境",
-        navTag: "保姆级 8 步（12 张实操图）",
-        title: "第四步：小白零基础网络配置（保姆级 8 步图文教程）",
-        summary: "约 5 分钟完成：从账号注册、1 元体验包开通、Clash Verge 导入到美国纯净住宅洛杉矶节点与 IP 风险检测，全程 12 张高清实操图一步步对照（点图可放大）。",
+        navTag: "电脑 8 步 + 手机 Clash Meta",
+        title: "第四步：小白零基础网络配置（电脑 8 步 + 手机端扩展）",
+        summary: "约 5 分钟完成电脑端配置（12 张实操图对照），配置成功后还可在最下方 STEP 9 顺手把安卓手机版 Clash Meta 一并装好，实现电脑手机同步联网！",
         resources: [
           {
             name: "🔗 1. 专属注册地址（先点这个）",
@@ -1560,10 +1561,17 @@
             highlight: true
           },
           {
-            name: "🧪 2. Claude IP 纯净度检测（最后一步用）",
+            name: "🧪 2. Claude IP 纯净度检测（第 8 步用）",
             desc: CONFIG.ipCheckUrl,
             url: CONFIG.ipCheckUrl,
             btnText: "打开 IP 检测页 →",
+            copyUrl: true
+          },
+          {
+            name: "📱 3. 安卓手机版 Clash Meta 官方下载（GitHub）",
+            desc: CONFIG.clashMetaAndroidUrl,
+            url: CONFIG.clashMetaAndroidUrl,
+            btnText: "打开 GitHub Releases →",
             copyUrl: true
           }
         ],
@@ -1677,6 +1685,23 @@
             images: [
               { key: "net_12", caption: "图 12：访问 ip.net.coffee/claude/，看到地区正常且信任评分 > 80 分即配置大功告成（点击可放大）" }
             ]
+          },
+          {
+            code: "STEP 9（安卓手机可选）",
+            title: "手机端同步配置：电脑下载 Clash Meta APK → 微信传到手机安装",
+            items: [
+              `<strong>① 电脑下载 APK</strong>：确认电脑已连上网络后，点击复制 Clash Meta 官方 GitHub 下载页并在电脑浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.clashMetaAndroidUrl}', 'Clash Meta 下载页网址已复制！')">${CONFIG.clashMetaAndroidUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
+              "<strong>② 选对安装包</strong>：在最新版本下方的 <span class='kbd-tag'>Assets</span> 中，优先下载带 <strong><code>arm64-v8a-release.apk</code></strong> 的版本（现代安卓/鸿蒙手机通用、体积小；不确定机型可直接选 <strong><code>universal-release.apk</code></strong> 通用版）。",
+              "<strong>③ 微信传到手机</strong>：将刚下载的 <code>.apk</code> 文件拖进电脑微信的 <span class='kbd-tag'>文件传输助手</span> 发送给手机。",
+              "<strong>④ 手机下载并安装</strong>：在手机微信里下载该 APK，点击选择「用其他应用打开 → 软件包安装程序」完成安装（如微信自动在文件名后加了 <code>.1</code> 变成 <code>.apk.1</code>，去手机「文件管理」删掉末尾 <code>.1</code> 再点安装即可）。",
+              "<strong>⑤ 导入同一份订阅</strong>：把你 <code>feifeigo</code> 的专属订阅地址发到微信复制 → 打开手机版 <strong>Clash Meta</strong> → 点击 <span class='kbd-tag'>配置</span> → 右上角 <span class='kbd-tag'>+</span> → <span class='kbd-tag'>从 URL 导入</span> → 粘贴订阅链接并保存选中 → 返回首页点 <span class='kbd-tag'>启动</span> → 在 <span class='kbd-tag'>代理</span> 中同样挑选 <strong>「洛杉矶」</strong> 节点即可！"
+            ],
+            promptBox: {
+              label: "👇 懒人可选：也可以直接复制下方指令发给 WorkBuddy，让它自动把最新 APK 下到你电脑桌面",
+              content: "请根据我的网络环境，帮我去 https://github.com/MetaCubeX/ClashMetaForAndroid/releases 下载最新版的 arm64-v8a-release.apk 安装包保存到我的电脑桌面上，方便我通过微信传到安卓手机安装。"
+            },
+            noteType: "tip",
+            note: "📱 温馨提示：① 同一套 feifeigo 按量付费订阅不限设备数，电脑和手机可共用；② 专属订阅链接发完「文件传输助手」复制到手机后建议顺手删除记录，保护个人流量隐私；③ 本方法仅适用于安卓 / 鸿蒙手机（苹果 iPhone 无法安装 APK）。"
           }
         ],
         checks: [
@@ -2424,7 +2449,7 @@
     function copySubPromptEl(el, stepId, subIdx) {
       const step = STEPS.find((s) => s.id === stepId);
       if (step && step.substeps && step.substeps[subIdx] && step.substeps[subIdx].promptBox) {
-        copyEl(el, step.substeps[subIdx].promptBox.content, "汉化指令已复制，直接粘贴发给 WorkBuddy 或其他 Agent 即可！");
+        copyEl(el, step.substeps[subIdx].promptBox.content, "指令已复制，直接粘贴发给 WorkBuddy 或其他 Agent 即可！");
       }
     }
 
