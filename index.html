@@ -1362,6 +1362,7 @@
       geminiUrl: "https://gemini.google.com/app",
       wechatBridgeUrl: "https://github.com/freestylefly/WeChatBridge",
       antigravityUrl: "https://antigravity.google/",
+      antigravityZhUrl: "https://github.com/Ace2025001/antigravity-desktop-zhcn",
       assistantName: "家铭",
       mentorName: "易燃",
       deliveryGroupName: "交付小群"
@@ -1830,11 +1831,11 @@
         id: 6,
         phase: 2,
         shortTitle: "下载并登录「谷歌反重力」",
-        navTag: "WorkBuddy 下载 + 虚拟网卡",
+        navTag: "下载 + 虚拟网卡 + 可选汉化",
         title: "第六步：下载并登录谷歌反重力（Google Antigravity）",
-        summary: "先复制下方提示词让 WorkBuddy 按你的电脑系统自动下载安装谷歌反重力，再在 Clash Verge 开启「虚拟网卡模式（TUN）」即可顺利登录使用！",
+        summary: "先复制下方提示词让 WorkBuddy 按你的电脑系统自动下载安装谷歌反重力，再在 Clash Verge 开启「虚拟网卡模式（TUN）」即可顺利登录；登录完成后还可选配中文界面汉化！",
         promptBox: {
-          label: "👇 第一步下载安装：一键复制下方提示词，直接发给 WorkBuddy",
+          label: "👇 第一步下载安装：点击下方文本即可一键复制，直接发给 WorkBuddy",
           content: "根据我的电脑情况 帮我下载最新的谷歌反重力：https://antigravity.google/"
         },
         resources: [
@@ -1845,6 +1846,13 @@
             btnText: "打开反重力官网 →",
             copyUrl: true,
             highlight: true
+          },
+          {
+            name: "🈶 反重力中文汉化项目 GitHub（可选）",
+            desc: CONFIG.antigravityZhUrl,
+            url: CONFIG.antigravityZhUrl,
+            btnText: "打开汉化项目 →",
+            copyUrl: true
           }
         ],
         substeps: [
@@ -1880,6 +1888,19 @@
             images: [
               { key: "ag_02", caption: "图 2：首次按提示下载完虚拟网卡后，将下方「虚拟网卡模式」开关拨为蓝色开启（点击可放大）" }
             ]
+          },
+          {
+            code: "STEP 4（可选）",
+            title: "将反重力界面汉化为中文（按需操作）",
+            items: [
+              "下载并登录好谷歌反重力后，如果你想把软件界面汉化成中文，点击复制下方指令，直接发给 <strong>WorkBuddy 或其他 Agent</strong> 让它自动执行汉化即可。"
+            ],
+            promptBox: {
+              label: "👇 可选汉化指令：点击下方文本一键复制，发给 WorkBuddy 或其他 Agent 执行",
+              content: "帮我根据GitHub上https://github.com/Ace2025001/antigravity-desktop-zhcn这个中文汉化项目，把反重力的界面汉化"
+            },
+            noteType: "tip",
+            note: "💡 本步为可选项：如果习惯原版英文界面可直接跳过，不影响后续操作；需要中文界面时随时复制上方指令让 WorkBuddy / Agent 帮你自动搞定。"
           }
         ],
         checks: [
@@ -2210,6 +2231,15 @@
           const key = `${step.id}_${idx}`;
           const sDone = !!state.subDone[key];
           const noteHtml = sub.note ? `<div class="substep-note ${sub.noteType || "tip"}">${sub.note}</div>` : "";
+          const subPromptHtml = sub.promptBox ? `
+            <div class="prompt-box" style="margin-top:12px" title="点击整段文本即可一键复制" onclick="copySubPromptEl(this, ${step.id}, ${idx})">
+              <div class="prompt-header">
+                <span>${sub.promptBox.label}</span>
+                <span class="prompt-copy-tag">📋 点击下方文本即可复制</span>
+              </div>
+              <div class="prompt-text">${sub.promptBox.content}</div>
+            </div>
+          ` : "";
           let imgsHtml = "";
           if (sub.images && sub.images.length) {
             imgsHtml = sub.images.map((imgObj) => {
@@ -2238,6 +2268,7 @@
                 <ul>
                   ${sub.items.map((it) => `<li>${it}</li>`).join("")}
                 </ul>
+                ${subPromptHtml}
                 ${noteHtml}
                 ${imgsHtml}
               </div>
@@ -2369,6 +2400,13 @@
       const step = STEPS.find((s) => s.id === stepId);
       if (step && step.promptBox) {
         copyEl(el, step.promptBox.content, "指令已复制，直接粘贴发给 WorkBuddy 即可！");
+      }
+    }
+
+    function copySubPromptEl(el, stepId, subIdx) {
+      const step = STEPS.find((s) => s.id === stepId);
+      if (step && step.substeps && step.substeps[subIdx] && step.substeps[subIdx].promptBox) {
+        copyEl(el, step.substeps[subIdx].promptBox.content, "汉化指令已复制，直接粘贴发给 WorkBuddy 或其他 Agent 即可！");
       }
     }
 
@@ -2532,6 +2570,7 @@
               <div style="margin-top:8px; padding-top:6px; border-top:1px dashed #e2e8f0;">
                 <strong>${sub.code}：${sub.title}</strong>
                 <ul>${sub.items.map((it) => `<li>${it}</li>`).join("")}</ul>
+                ${sub.promptBox ? `<p style="margin-top:4px;"><strong>提示词：</strong>${sub.promptBox.content}</p>` : ""}
                 ${sub.note ? `<p style="margin-top:4px; color:#92400e;">${sub.note}</p>` : ""}
                 ${imgs}
               </div>
