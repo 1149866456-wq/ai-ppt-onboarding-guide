@@ -702,6 +702,34 @@
       color: var(--text-muted);
     }
 
+    /* 多张竖屏手机截图网格排布 */
+    .substep-figure-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .substep-figure-grid .substep-figure {
+      margin-top: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .substep-figure-grid .substep-figure img {
+      max-height: 360px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    @media (max-width: 720px) {
+      .substep-figure-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     /* 图片放大灯箱 */
     .lightbox {
       position: fixed;
@@ -1257,7 +1285,7 @@
         <div class="brand-icon">PPT</div>
         <div>
           <div class="brand-title" id="appTitle">AI PPT 学员入营一步步操作指引</div>
-          <div class="brand-sub">在线实时更新版 · 完整 26 张高清实操图 · 自动保存进度</div>
+          <div class="brand-sub">在线实时更新版 · 完整 32 张高清实操图 · 自动保存进度</div>
         </div>
       </div>
 
@@ -1342,7 +1370,7 @@
   <div class="toast" id="toast">已复制到剪贴板</div>
 
   <script>
-    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg"};
+    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg", "cmfa_01": "./images/cmfa_01.jpg", "cmfa_02": "./images/cmfa_02.jpg", "cmfa_03": "./images/cmfa_03.jpg", "cmfa_04": "./images/cmfa_04.jpg", "cmfa_05": "./images/cmfa_05.jpg", "cmfa_06": "./images/cmfa_06.jpg"};
 
     /**
      * ============================================================
@@ -1688,20 +1716,29 @@
           },
           {
             code: "STEP 9（安卓手机可选）",
-            title: "手机端同步配置：电脑下载 Clash Meta APK → 微信传到手机安装",
+            title: "手机端同步配置：下载 Clash Meta APK → 微信传到手机 → 粘贴 feifeigo 订阅启动（6 张实操图）",
             items: [
               `<strong>① 电脑下载 APK</strong>：确认电脑已连上网络后，点击复制 Clash Meta 官方 GitHub 下载页并在电脑浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.clashMetaAndroidUrl}', 'Clash Meta 下载页网址已复制！')">${CONFIG.clashMetaAndroidUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
-              "<strong>② 选对安装包</strong>：在最新版本下方的 <span class='kbd-tag'>Assets</span> 中，优先下载带 <strong><code>arm64-v8a-release.apk</code></strong> 的版本（现代安卓/鸿蒙手机通用、体积小；不确定机型可直接选 <strong><code>universal-release.apk</code></strong> 通用版）。",
-              "<strong>③ 微信传到手机</strong>：将刚下载的 <code>.apk</code> 文件拖进电脑微信的 <span class='kbd-tag'>文件传输助手</span> 发送给手机。",
-              "<strong>④ 手机下载并安装</strong>：在手机微信里下载该 APK，点击选择「用其他应用打开 → 软件包安装程序」完成安装（如微信自动在文件名后加了 <code>.1</code> 变成 <code>.apk.1</code>，去手机「文件管理」删掉末尾 <code>.1</code> 再点安装即可）。",
-              "<strong>⑤ 导入同一份订阅</strong>：把你 <code>feifeigo</code> 的专属订阅地址发到微信复制 → 打开手机版 <strong>Clash Meta</strong> → 点击 <span class='kbd-tag'>配置</span> → 右上角 <span class='kbd-tag'>+</span> → <span class='kbd-tag'>从 URL 导入</span> → 粘贴订阅链接并保存选中 → 返回首页点 <span class='kbd-tag'>启动</span> → 在 <span class='kbd-tag'>代理</span> 中同样挑选 <strong>「洛杉矶」</strong> 节点即可！"
+              "<strong>② 选对安装包</strong>：在最新版本下方的 <span class='kbd-tag'>Assets</span> 中，优先下载带 <strong><code>arm64-v8a-release.apk</code></strong> 的版本（现代安卓/鸿蒙手机通用；不确定机型可直接选 <strong><code>universal-release.apk</code></strong> 通用版）。",
+              "<strong>③ 微信传到手机安装</strong>：将 <code>.apk</code> 发到电脑微信 <span class='kbd-tag'>文件传输助手</span> → 在手机微信下载后点「用其他应用打开 → 软件包安装程序」安装（如微信在文件名后自动加了 <code>.1</code> 变成 <code>.apk.1</code>，去手机「文件管理」删掉末尾 <code>.1</code> 再点安装）。",
+              "<strong>④ 手机端导入 feifeigo 专属订阅（对照下方 6 张图）</strong>：把电脑上 <code>feifeigo</code> 网站的<strong>专属订阅链接</strong>发到微信复制到手机 → 打开 Clash Meta 点 <span class='kbd-tag'>配置</span>（图 1）→ 点右上角 <span class='kbd-tag'>+</span> 选 URL（图 2）→ 点 <span class='kbd-tag'>URL</span> 右侧编辑图标（图 3）→ <strong>把 feifeigo 网站的专属链接粘贴到「配置 URL」框内</strong>点确认，再点右上角软盘图标保存（图 4）。",
+              "<strong>⑤ 选中配置并启动</strong>：保存后配置列表会多出一个可选项，点左侧圆圈选中它（图 5）→ 返回首页点击 <span class='kbd-tag'>已停止 / 点此启动</span>（图 6，首次允许 VPN 权限），启动后进入「代理」挑选 <strong>「洛杉矶」</strong> 节点即可！"
             ],
             promptBox: {
               label: "👇 懒人可选：也可以直接复制下方指令发给 WorkBuddy，让它自动把最新 APK 下到你电脑桌面",
               content: "请根据我的网络环境，帮我去 https://github.com/MetaCubeX/ClashMetaForAndroid/releases 下载最新版的 arm64-v8a-release.apk 安装包保存到我的电脑桌面上，方便我通过微信传到安卓手机安装。"
             },
             noteType: "tip",
-            note: "📱 温馨提示：① 同一套 feifeigo 按量付费订阅不限设备数，电脑和手机可共用；② 专属订阅链接发完「文件传输助手」复制到手机后建议顺手删除记录，保护个人流量隐私；③ 本方法仅适用于安卓 / 鸿蒙手机（苹果 iPhone 无法安装 APK）。"
+            note: "📱 温馨提示：① 同一套 feifeigo 按量付费订阅不限设备数，电脑和手机可共用；② 专属订阅链接发完「文件传输助手」复制到手机后建议顺手删除记录，保护个人流量隐私；③ 本方法仅适用于安卓 / 鸿蒙手机（苹果 iPhone 无法安装 APK）。",
+            imageLayout: "grid",
+            images: [
+              { key: "cmfa_01", caption: "图 1：打开 Clash Meta，点击「配置」" },
+              { key: "cmfa_02", caption: "图 2：点击右上角「+」新增配置" },
+              { key: "cmfa_03", caption: "图 3：点击「URL」右侧编辑图标" },
+              { key: "cmfa_04", caption: "图 4：把 feifeigo 专属链接粘贴进去，点确认并点右上角保存" },
+              { key: "cmfa_05", caption: "图 5：添加成功后，点选左侧圆圈选中该配置" },
+              { key: "cmfa_06", caption: "图 6：返回首页，点击「已停止 / 点此启动」即可联网" }
+            ]
           }
         ],
         checks: [
@@ -2285,7 +2322,7 @@
           ` : "";
           let imgsHtml = "";
           if (sub.images && sub.images.length) {
-            imgsHtml = sub.images.map((imgObj) => {
+            const figList = sub.images.map((imgObj) => {
               const src = EMBEDDED_IMAGES[imgObj.key];
               if (!src) return "";
               return `
@@ -2295,6 +2332,7 @@
                 </figure>
               `;
             }).join("");
+            imgsHtml = sub.imageLayout === "grid" ? `<div class="substep-figure-grid">${figList}</div>` : figList;
           }
           return `
             <div class="substep-card ${sDone ? "subdone" : ""}">
