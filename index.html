@@ -1285,7 +1285,7 @@
         <div class="brand-icon">PPT</div>
         <div>
           <div class="brand-title" id="appTitle">AI PPT 学员入营一步步操作指引</div>
-          <div class="brand-sub">在线实时更新版 · 完整 32 张高清实操图 · 自动保存进度</div>
+          <div class="brand-sub">在线实时更新版 · 完整 33 张高清实操图 · 自动保存进度</div>
         </div>
       </div>
 
@@ -1370,7 +1370,7 @@
   <div class="toast" id="toast">已复制到剪贴板</div>
 
   <script>
-    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg", "cmfa_01": "./images/cmfa_01.jpg", "cmfa_02": "./images/cmfa_02.jpg", "cmfa_03": "./images/cmfa_03.jpg", "cmfa_04": "./images/cmfa_04.jpg", "cmfa_05": "./images/cmfa_05.jpg", "cmfa_06": "./images/cmfa_06.jpg"};
+    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_buy": "./images/gem_buy.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg", "cmfa_01": "./images/cmfa_01.jpg", "cmfa_02": "./images/cmfa_02.jpg", "cmfa_03": "./images/cmfa_03.jpg", "cmfa_04": "./images/cmfa_04.jpg", "cmfa_05": "./images/cmfa_05.jpg", "cmfa_06": "./images/cmfa_06.jpg"};
 
     /**
      * ============================================================
@@ -1794,13 +1794,17 @@
         substeps: [
           {
             code: "前置购买",
-            title: "通过专属渠道购买 Gemini 账号",
+            title: "通过专属渠道购买 Gemini 账号（推荐选第一个！）",
             items: [
               `点击复制 Gemini 账号购买网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.geminiBuyUrl}', 'Gemini 购买渠道网址已复制！')">${CONFIG.geminiBuyUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
+              "进入「谷歌」商品分类后，<strong>强烈推荐购买第一个：「Gemini正规充值pro1个月成品账号（本店唯一 100%可用 Gemini4）」</strong>（官方充值、质保 25 天、自动发货，且能稳定配合后续的谷歌反重力使用）。",
               "购买完成后，妥善保存发货给你的 <strong>4 项账号信息</strong>（谷歌邮箱、谷歌密码、辅助邮箱、2FA 密钥），对照上方表格进行下面 7 步登录。"
             ],
-            noteType: "tip",
-            note: "💡 如果你手头已经有现成的 Gemini 账号，可直接跳过本前置步骤，从第 1 步开始登录。"
+            noteType: "warn",
+            note: "⚠️ 选购避坑：请认准第一个商品！不要贪便宜买第二个（商品页标注“基本不可使用反重力”）或第三个（标注“风险未知、掉了无售后”）；如手头已有稳定可用的 Gemini Pro 账号可直接跳过本前置步骤。",
+            images: [
+              { key: "gem_buy", caption: "图 0：推荐购买第一个「Gemini正规充值pro1个月成品账号」（点击可放大）" }
+            ]
           },
           {
             code: "第 1 步",
