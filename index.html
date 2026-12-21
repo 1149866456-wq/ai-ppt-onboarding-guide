@@ -1370,7 +1370,7 @@
   <div class="toast" id="toast">已复制到剪贴板</div>
 
   <script>
-    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_buy": "./images/gem_buy.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg", "cmfa_01": "./images/cmfa_01.jpg", "cmfa_02": "./images/cmfa_02.jpg", "cmfa_03": "./images/cmfa_03.jpg", "cmfa_04": "./images/cmfa_04.jpg", "cmfa_05": "./images/cmfa_05.jpg", "cmfa_06": "./images/cmfa_06.jpg"};
+    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_buy": "./images/gem_buy.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg", "cmfa_01": "./images/cmfa_01.jpg", "cmfa_02": "./images/cmfa_02.jpg", "cmfa_03": "./images/cmfa_03.jpg", "cmfa_04": "./images/cmfa_04.jpg", "cmfa_05": "./images/cmfa_05.jpg", "cmfa_06": "./images/cmfa_06.jpg", "grp_01": "./images/grp_01.jpg", "grp_02": "./images/grp_02.png"};
 
     /**
      * ============================================================
@@ -1417,7 +1417,7 @@
             avatar: "铭",
             role: "入营助理",
             name: "家铭",
-            desc: "负责学员入营对接、拉 PPT 接单群（接单群不足 10 个直接找家铭）以及日常进度同步。",
+            desc: "负责学员入营对接、先拉你进 2~3 个优质 PPT 种子接单群（后续可通过群内买群快速扩充渠道）以及日常进度同步。",
             isMentor: false
           },
           {
@@ -2018,22 +2018,68 @@
       {
         id: 8,
         phase: 3,
-        shortTitle: "进至少 10 个 PPT 接单群",
-        navTag: "不够找助理家铭",
-        title: "第八步：确保进入至少 10 个 PPT 接单群",
-        summary: "接单量取决于渠道覆盖面，请先确认自己微信里至少已经加入了 10 个 PPT 接单群。",
+        shortTitle: "加入并扩充 10+ 个 PPT 接单群",
+        navTag: "家铭拉群 + 群内买群",
+        title: "第八步：先让家铭拉 2~3 个优质接单群，再买群扩充到 10+ 个",
+        summary: "接单量取决于渠道覆盖面！先由助理【家铭】拉你进入 2~3 个优质种子接单群，再通过在群里发「买群信息」（1~2 元/个）低成本滚雪球，快速加入更多接单群、扩大接单渠道。",
         guides: [
-          "清点自己微信里目前已加入的 PPT 接单群数量。",
-          "用下方计数器记录当前群数，确保目标达成（≥ 10 个）。",
-          `如果手头接单群数量不足 10 个，不要干等，请直接联系助理【${CONFIG.assistantName}】帮你拉群补齐！`
+          `第一步：先联系助理【${CONFIG.assistantName}】，让家铭拉你进入 2~3 个高质量的 PPT 种子接单群。`,
+          "第二步：进入种子群后，在群里发送买群信息（一般 1 块钱到 2 块钱一个群），很快就会有很多手里有群的人主动来加你好友。",
+          "第三步：通过好友验证后向对方买群、持续滚雪球加入更多 PPT 接单群，并用下方计数器记录进度，尽快扩充到 10 个以上！"
+        ],
+        substeps: [
+          {
+            code: "8.1",
+            title: "找助理「家铭」先拉入 2~3 个优质种子接单群",
+            items: [
+              `主动私信助理【${CONFIG.assistantName}】，说明已准备好接单，请家铭先拉你进入 <strong>2~3 个优质 PPT 接单群</strong>作为起步种子群。`,
+              "进群后先简单观察群内日常派单情况与群规，建议开启消息免打扰并定期巡检或置顶常用群，避免漏单。"
+            ]
+          },
+          {
+            code: "8.2",
+            title: "在接单群里发送「买群信息」（一般 1~2 元/个）",
+            items: [
+              "在已经加入的这 2~3 个优质接单群里，发送简短清晰的买群信息，市场行情一般为 <strong>1 块钱 ~ 2 块钱一个群</strong>（例如下方截图中的 <span class=\"kbd-tag\">买群 2r 一个，卖的私</span>）。",
+              "发完后耐心等待即可，不要短时间内连续刷屏，也注意避开明令禁止发广告的严管群。"
+            ],
+            promptBox: {
+              label: "💬 群内买群参考话术（点击可直接复制发送）",
+              content: "买PPT接单群，1~2r一个，活跃度高的来，卖的直接加我好友～"
+            },
+            images: [
+              {
+                key: "grp_01",
+                caption: "实操示例 1：在已加入的各个 PPT 接单群里发送买群信息（1~2 元一个）"
+              }
+            ]
+          },
+          {
+            code: "8.3",
+            title: "通过好友申请并买群，滚雪球扩大接单渠道",
+            items: [
+              "发出买群信息后，很快就会在微信「新的朋友」里收到很多群友主动发来的好友申请（如下图示例，均来自各大 PPT 派单/接单群）。",
+              "通过验证后，可先让对方<strong>截一下群名称、人数和近期派单记录</strong>，确认不是死群或你已加过的重复群，再付款 1~2 元让对方拉你进群。",
+              "进入新群后继续重复「发买群信息 → 买新群」的滚雪球流程，就能快速把自己的 PPT 接单群扩充到 10 个甚至 20~30 个以上，接单渠道自然越铺越广！"
+            ],
+            noteType: "tip",
+            note: "💡 买群防踩坑小技巧：① 付款前先核对群名截图，防止买到重复的群；② 优先挑选近期每天都有人发单的活跃群；③ 每买进一个新群就在下方计数器点一次 + 号记录进度。",
+            images: [
+              {
+                key: "grp_02",
+                caption: "实操示例 2：发出买群信息后，会有很多群友主动添加好友卖群，筛选活跃群拉入即可快速扩充渠道"
+              }
+            ]
+          }
         ],
         hasGroupCounter: true,
         callout: {
           type: "warning",
-          text: `提醒：群聊不够 10 个请直接找助理【${CONFIG.assistantName}】！建议把所有 PPT 接单群置顶或定期巡检，防止漏掉好单。`
+          text: `提醒：先找助理【${CONFIG.assistantName}】拉 2~3 个优质种子群起步，再在群里发 1~2 元买群信息滚雪球扩充！建议把所有 PPT 接单群置顶或定期巡检，防止漏掉好单。`
         },
         checks: [
-          "已加入至少 10 个 PPT 接单群",
+          `已让助理【${CONFIG.assistantName}】拉入 2~3 个优质种子 PPT 接单群`,
+          "已在群内发送买群信息（1~2 元/个），并通过买群扩充到至少 10 个 PPT 接单群",
           "已整理好接单群提醒方式，确保能及时看到新商单"
         ]
       },
@@ -2389,7 +2435,7 @@
           <div class="counter-box">
             <div class="counter-info">
               <h4>📊 我的 PPT 接单群计数器 ${ok ? "（🎉 已达标！）" : "（目标：至少 10 个）"}</h4>
-              <p>${ok ? "太棒了！接单群数量已满足要求。" : `目前还差 ${10 - state.groupCount} 个群，群聊不够请直接找助理【${CONFIG.assistantName}】拉群。`}</p>
+              <p>${ok ? "太棒了！接单群数量已满足要求，还可以继续滚雪球买群扩大渠道。" : `目前还差 ${10 - state.groupCount} 个群，先找助理【${CONFIG.assistantName}】拉 2~3 个优质种子群，再按上方攻略在群里 1~2 元买群即可快速凑齐！`}</p>
             </div>
             <div class="counter-controls">
               <button class="counter-btn" onclick="changeGroupCount(-1)">−</button>
