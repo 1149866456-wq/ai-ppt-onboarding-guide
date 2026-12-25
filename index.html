@@ -3,33 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI PPT 学员入营一步步操作指引（在线实时版）</title>
+  <title>AI PPT 实战营入营操作手册（在线实时版）</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
+      --bg: #ffffff;
+      --sidebar-bg: #f7f8fa;
       --surface-soft: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+      --border: #eaecef;
+      --border-strong: #d5dce6;
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --success: #10b981;
-      --success-soft: #ecfdf5;
-      --warning: #d97706;
+      --primary-soft: #ebf1fe;
+      --primary-border: #dbeafe;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
       --warning-soft: #fffbeb;
       --warning-border: #fde68a;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --danger-border: #fecaca;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --radius-lg: 12px;
+      --radius-md: 10px;
       --radius-sm: 8px;
+      --topbar-h: 54px;
+      --sidebar-w: 280px;
     }
 
     * {
@@ -38,12 +39,30 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.68;
+      line-height: 1.78;
+      font-size: 15px;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 极淡斜向品牌防转发水印 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220'%3E%3Ctext x='20' y='120' fill='%230f172a' font-size='15' font-family='PingFang SC, Microsoft YaHei, sans-serif' transform='rotate(-22 120 110)'%3EAI PPT %E5%AE%9E%E6%88%98%E8%90%A5%E5%86%85%E9%83%A8%E6%89%8B%E5%86%8C%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
     }
 
     a {
@@ -55,385 +74,658 @@
       text-decoration: underline;
     }
 
-    .kbd-tag {
-      display: inline-block;
-      padding: 1px 7px;
-      margin: 0 2px;
-      border-radius: 5px;
-      background: #e0ecff;
-      color: #1d4ed8;
-      font-weight: 600;
-      font-size: 0.92em;
-      border: 1px solid #bfdbfe;
-    }
-
-    .code-inline {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.9em;
-    }
-
-    /* 顶部栏 */
+    /* 顶部极简吸顶栏 */
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
+      padding: 0 20px;
       gap: 12px;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .topbar-actions {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .progress-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .progress-bar-mini {
-      width: 86px;
-      height: 7px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar-mini-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #2563eb, #10b981);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-      text-decoration: none !important;
-      font-family: inherit;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.22);
-    }
-
-    .btn-success:hover {
-      background: #059669;
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text-secondary);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-soft);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-muted);
-    }
-
-    .btn-ghost:hover {
-      background: #eef2f7;
-      color: var(--text);
-    }
-
-    /* 主体两栏 */
-    .layout {
-      max-width: 1180px;
-      margin: 24px auto 52px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* 左侧步骤导航 */
-    .sidebar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      position: sticky;
-      top: 84px;
-    }
-
-    .phase-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      padding: 8px 10px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .phase-label:not(:first-child) {
-      margin-top: 12px;
-      border-top: 1px dashed var(--border);
-      padding-top: 14px;
-    }
-
-    .step-nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .step-nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      border: 1px solid transparent;
-    }
-
-    .step-nav-item:hover {
-      background: var(--surface-soft);
-    }
-
-    .step-nav-item.active {
-      background: var(--primary-soft);
-      border-color: #bfdbfe;
-    }
-
-    .step-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
-    }
-
-    .step-nav-item.active .step-badge {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .step-nav-item.done .step-badge {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .step-nav-text {
-      flex: 1;
       min-width: 0;
     }
 
-    .step-nav-title {
-      font-size: 13.3px;
-      font-weight: 600;
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: #f3f4f6;
+      color: var(--text);
+    }
+
+    .manual-title {
+      font-size: 15.5px;
+      font-weight: 700;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .step-nav-item.done .step-nav-title {
-      color: var(--text-secondary);
-    }
-
-    .step-nav-tag {
+    .version-pill {
       font-size: 11.5px;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .sidebar-footer {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    /* 右侧主卡片 */
-    .main-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-
-    .card-header {
-      padding: 26px 32px 22px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #fafcff 0%, #ffffff 100%);
-    }
-
-    .card-meta {
+    .topbar-right {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .phase-chip {
+    .top-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .phase-chip.phase-1 {
-      background: #ecfeff;
-      color: #0e7490;
-    }
-
-    .phase-chip.phase-3 {
-      background: #f3e8ff;
-      color: #7c3aed;
-    }
-
-    .status-chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--text-muted);
-    }
-
-    .status-chip.done {
-      background: var(--success-soft);
-      color: #047857;
-    }
-
-    .card-title {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .card-summary {
-      font-size: 14.5px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
       color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
     }
 
-    .card-body {
-      padding: 26px 32px;
+    .top-btn:hover {
+      background: #f9fafb;
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .top-btn.search-btn {
+      color: var(--text-muted);
+      min-width: 120px;
+      justify-content: space-between;
+    }
+
+    .kbd-shortcut {
+      font-size: 11px;
+      color: #9ca3af;
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* 主体壳层 */
+    .app-shell {
+      display: flex;
+      padding-top: var(--topbar-h);
+      min-height: 100vh;
+    }
+
+    /* 左侧固定目录栏 */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      z-index: 30;
+      transition: transform 0.22s ease;
     }
 
-    .section-title {
-      font-size: 14.5px;
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-progress {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--sidebar-bg);
+      flex-shrink: 0;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .progress-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 18px;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 999px;
+    }
+
+    .phase-group {
+      margin-bottom: 14px;
+    }
+
+    .phase-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 8px 10px 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .toc-item:hover {
+      background: #eef0f4;
+    }
+
+    .toc-item.active {
+      background: var(--primary-soft);
+    }
+
+    .toc-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toc-title {
+      font-size: 13.3px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .toc-item.active .toc-title {
+      color: var(--primary-hover);
+      font-weight: 600;
+    }
+
+    .toc-sub {
+      font-size: 11.5px;
+      color: #9ca3af;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .last-read-badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+
+    .toc-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      background: #e5e7eb;
+      color: #fff;
+      transition: all 0.15s ease;
+    }
+
+    .toc-item.done .toc-check {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .toc-item.active.has-badge .toc-check {
+      margin-top: 20px;
+    }
+
+    .sidebar-footer {
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--sidebar-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* 中间正文阅读区 */
+    .content-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 26px 56px 72px;
+      transition: margin-left 0.22s ease;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.sidebar-collapsed .content-wrap {
+      margin-left: 0;
+    }
+
+    .article {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* 面包屑 */
+    .breadcrumb {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb .sep {
+      color: #d1d5db;
+    }
+
+    .breadcrumb .current {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* 精致顶部 Banner（破局同款视觉锚点） */
+    .hero-banner {
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      background: linear-gradient(115deg, #1d4ed8 0%, #2563eb 52%, #4f46e5 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-banner-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-banner-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 3px;
+    }
+
+    .hero-banner-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 主标题与导语 */
+    .article-h1 {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .article-lead {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-h2 {
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
+    /* 内联标签 */
+    .kbd-tag {
+      display: inline-block;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 5px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 0.9em;
+      border: 1px solid #dbeafe;
+    }
+
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .copy-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--primary-hover);
+      cursor: pointer;
+      word-break: break-all;
+      transition: all 0.14s ease;
+    }
+
+    .copy-inline:hover {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .copy-inline-tip {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 11.5px;
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 联系人卡片 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .contact-card {
+      border: 1px solid var(--border);
+      background: #fafbfc;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .contact-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-avatar.mentor {
+      background: #4f46e5;
+    }
+
+    .contact-role {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .contact-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .contact-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 网址资源卡（极简细边框） */
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resource-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      background: #fff;
+      transition: border-color 0.15s ease;
+    }
+
+    .resource-card.highlight {
+      background: #f8faff;
+      border-color: #bfdbfe;
+    }
+
+    .resource-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .resource-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .resource-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      cursor: pointer;
+    }
+
+    .resource-meta-badge:hover {
+      background: #fde68a;
+    }
+
+    .resource-url-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-url-box {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 11px;
+      border-radius: 7px;
+      background: #f7f8fa;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .copy-url-box:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .copy-url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .copy-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .open-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none !important;
+      transition: all 0.14s ease;
+    }
+
+    .open-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* 序号步骤列表 */
     .guide-list {
       list-style: none;
       display: flex;
@@ -444,184 +736,174 @@
     .guide-list li {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      color: var(--text);
+      gap: 10px;
+      font-size: 14.8px;
+      color: var(--text-secondary);
     }
 
     .guide-num {
       width: 22px;
       height: 22px;
-      border-radius: 6px;
-      background: #dbeafe;
-      color: #1d4ed8;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* 联系人卡片 */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-    }
-
-    .contact-card {
-      border: 1px solid #bfdbfe;
-      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .contact-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      color: #fff;
-      font-size: 17px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .contact-avatar.mentor {
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-    }
-
-    .contact-role {
-      font-size: 12px;
-      font-weight: 700;
+      border-radius: 50%;
+      background: var(--primary-soft);
       color: var(--primary);
-      margin-bottom: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 3px;
     }
 
-    .contact-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .contact-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* 账号信息对照表 */
-    .info-table-wrap {
-      overflow-x: auto;
+    /* 破局同款代码块 / 提示词框（带自动换行 & 一键复制） */
+    .code-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      background: #f7f8fa;
+      overflow: hidden;
+      margin-top: 12px;
     }
 
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      text-align: left;
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      border-bottom: 1px solid var(--border);
+      background: #f3f4f6;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
     }
 
-    .info-table th {
-      background: #f1f5f9;
+    .code-card-label {
+      font-weight: 600;
       color: var(--text-secondary);
-      font-weight: 700;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .info-table td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+    .code-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-tool-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .code-tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .code-tool-btn.copied {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .code-card-body {
+      padding: 13px 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
       color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
     }
 
-    .info-table tr:last-child td {
-      border-bottom: none;
+    .code-card-body.nowrap {
+      white-space: pre;
+      word-break: normal;
     }
 
-    /* 保姆级子步骤卡片 */
+    /* 保姆级子步骤（清爽细线风格） */
     .substeps-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
 
     .substep-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      padding: 18px 20px;
       background: #fff;
-      padding: 16px 18px;
-      transition: border-color 0.16s ease, background 0.16s ease;
+      transition: border-color 0.15s ease;
     }
 
     .substep-card.subdone {
-      background: #f6fef9;
-      border-color: #a7f3d0;
+      border-color: #bbf7d0;
+      background: #fbfefc;
     }
 
     .substep-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .substep-head-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
     .substep-pill {
       display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-size: 12px;
       font-weight: 700;
     }
 
     .substep-card.subdone .substep-pill {
-      background: var(--success);
+      background: #dcfce7;
+      color: #15803d;
     }
 
     .substep-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text);
     }
 
     .substep-check-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: #fff;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .substep-check-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .substep-card.subdone .substep-check-btn {
@@ -631,25 +913,29 @@
     }
 
     .substep-body {
-      font-size: 13.8px;
+      font-size: 14.5px;
       color: var(--text-secondary);
-      padding-left: 2px;
     }
 
     .substep-body ul {
-      padding-left: 18px;
-      margin-top: 6px;
+      padding-left: 20px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .substep-note {
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: 12px;
+      padding: 11px 14px;
       border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .substep-note.tip {
+      background: #eff4ff;
+      border: 1px solid #dbeafe;
+      color: #1e3a8a;
     }
 
     .substep-note.warn {
@@ -664,18 +950,12 @@
       color: #991b1b;
     }
 
-    .substep-note.tip {
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-    }
-
-    /* 内嵌教学图样式 */
+    /* 配图与网格 */
     .substep-figure {
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 12px;
       border-radius: 10px;
-      background: var(--surface-soft);
+      background: #f9fafb;
       border: 1px solid var(--border);
       text-align: center;
     }
@@ -685,61 +965,418 @@
       max-height: 440px;
       width: auto;
       height: auto;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      border: 1px solid #e5e7eb;
       cursor: zoom-in;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.15s ease;
     }
 
     .substep-figure img:hover {
       transform: scale(1.01);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
     }
 
     .substep-figcaption {
       margin-top: 8px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
-    /* 多张竖屏手机截图网格排布 */
     .substep-figure-grid {
-      margin-top: 12px;
+      margin-top: 14px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .substep-figure-grid .substep-figure {
       margin-top: 0;
-      padding: 10px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .substep-figure-grid .substep-figure img {
-      max-height: 360px;
-      width: auto;
-      max-width: 100%;
+      max-height: 320px;
     }
 
-    @media (max-width: 720px) {
-      .substep-figure-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    /* 接单群计数器 */
+    .counter-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: #f8faff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .counter-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .counter-info p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .counter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .counter-val {
+      min-width: 68px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .counter-val.ok {
+      color: var(--success);
+    }
+
+    /* 破局同款「做完检查」验收框 + 排查三步 */
+    .verify-box {
+      background: #eff4ff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-top: 26px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+
+    .verify-box .verify-icon {
+      font-size: 17px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+
+    .troubleshoot-box {
+      margin-bottom: 22px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .troubleshoot-title {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .troubleshoot-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .jump-link {
+      color: var(--primary);
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(37, 99, 235, 0.45);
+    }
+
+    .jump-link:hover {
+      color: var(--primary-hover);
+      border-bottom-style: solid;
+    }
+
+    /* 本节自检清单 */
+    .checklist-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      background: #fafbfc;
+      margin-bottom: 22px;
+    }
+
+    .checklist-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 0;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* 版权提示 */
+    .copyright-note {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin: 24px 0 18px;
+      line-height: 1.65;
+    }
+
+    /* 破局同款底部章节切换卡 */
+    .chapter-nav-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chapter-nav-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      min-width: 104px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.primary-done {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      min-width: 128px;
+    }
+
+    .nav-btn.primary-done:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    .nav-btn.primary-done.is-done {
+      background: #93c5fd;
+      border-color: #93c5fd;
+      color: #fff;
+    }
+
+    .chapter-nav-meta {
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+
+    /* 右侧极简悬浮工具条 */
+    .floating-tools {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 25;
+    }
+
+    .float-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #f7f8fa;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .float-btn:hover {
+      background: #fff;
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* 通用弹窗（搜索 / 求助 / 汇报） */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 14.5px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-results {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .search-item:hover {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .search-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .search-item-snippet {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .report-textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 13.5px;
+      line-height: 1.65;
+      font-family: inherit;
+      resize: vertical;
     }
 
     /* 图片放大灯箱 */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.86);
+      z-index: 80;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      z-index: 300;
       cursor: zoom-out;
     }
 
@@ -750,458 +1387,25 @@
     .lightbox img {
       max-width: 94vw;
       max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      background: #fff;
-    }
-
-    /* 资料入口区 */
-    .resource-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-    }
-
-    .resource-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .resource-card.highlight {
-      border-color: #93c5fd;
-      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
-    }
-
-    .resource-card:hover {
-      border-color: #60a5fa;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
-    }
-
-    .resource-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .resource-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      flex: 1;
-      word-break: break-all;
-    }
-
-    .resource-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* 提示框 */
-    .callout {
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      font-size: 13.5px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .callout-warning {
-      background: var(--warning-soft);
-      border: 1px solid var(--warning-border);
-      color: #92400e;
-    }
-
-    .callout-info {
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-    }
-
-    /* 点击即复制文本框（网址 / 提示词 / 行内文本） */
-    .copy-url-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: #f1f5f9;
-      border: 1.5px dashed #93c5fd;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      user-select: all;
-    }
-
-    .copy-url-box:hover {
-      background: #eff6ff;
-      border-color: var(--primary);
-    }
-
-    .copy-url-box.copied {
-      background: var(--success-soft);
-      border-color: var(--success);
-      border-style: solid;
-    }
-
-    .copy-url-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      color: #0f172a;
-      word-break: break-all;
-      line-height: 1.45;
-      flex: 1;
-    }
-
-    .copy-badge {
-      flex-shrink: 0;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #dbeafe;
-      color: #1d4ed8;
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    .copy-url-box.copied .copy-badge {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .copy-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
-      margin: 2px 2px;
-      border-radius: 6px;
-      background: #eff6ff;
-      border: 1px dashed #60a5fa;
-      color: #1d4ed8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.8px;
-      font-weight: 600;
-      cursor: pointer;
-      word-break: break-all;
-      transition: all 0.15s ease;
-      vertical-align: middle;
-    }
-
-    .copy-inline:hover {
-      background: #dbeafe;
-      border-color: var(--primary);
-    }
-
-    .copy-inline.copied {
-      background: var(--success-soft);
-      border-color: var(--success);
-      border-style: solid;
-      color: #047857;
-    }
-
-    .copy-inline-tip {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.85;
-      user-select: none;
-    }
-
-    .resource-footer-link {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .resource-footer-link:hover {
-      color: var(--primary);
-    }
-
-    /* 可复制指令块 */
-    .prompt-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: var(--radius-md);
-      padding: 16px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .prompt-box:hover {
-      border-color: #3b82f6;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.18);
-    }
-
-    .prompt-box.copied {
-      border-color: var(--success);
-      background: #062c22;
-    }
-
-    .prompt-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: #94a3b8;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .prompt-copy-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: #2563eb;
-      color: #fff;
-      user-select: none;
-    }
-
-    .prompt-box.copied .prompt-copy-tag {
-      background: var(--success);
-    }
-
-    .prompt-text {
-      font-size: 13.8px;
-      line-height: 1.75;
-      white-space: pre-wrap;
-      color: #f8fafc;
-      padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px dashed rgba(148, 163, 184, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
     }
 
-    .prompt-box.copied .prompt-text {
-      border-color: rgba(16, 185, 129, 0.7);
-    }
-
-    /* 接单群计数器 */
-    .counter-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 20px;
-      border-radius: var(--radius-md);
-      border: 1px solid #bfdbfe;
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-    }
-
-    .counter-info h4 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .counter-info p {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .counter-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .counter-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .counter-btn:hover {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .counter-val {
-      font-size: 22px;
-      font-weight: 800;
-      min-width: 72px;
-      text-align: center;
-      color: var(--primary);
-    }
-
-    .counter-val.ok {
-      color: var(--success);
-    }
-
-    /* 自检勾选区 */
-    .checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-      font-size: 14px;
-      user-select: none;
-    }
-
-    .check-item:hover {
-      background: var(--surface-soft);
-    }
-
-    .check-item.checked {
-      background: var(--success-soft);
-      border-color: #a7f3d0;
-      color: #065f46;
-    }
-
-    .check-item input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--success);
-      cursor: pointer;
-    }
-
-    /* 底部操作栏 */
-    .card-footer {
-      padding: 18px 32px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* 汇报弹窗 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 560px;
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
-      overflow: hidden;
-    }
-
-    .modal-head {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-body {
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .input-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .input-row label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .input-row input {
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .report-preview {
-      width: 100%;
-      min-height: 210px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-soft);
-      font-size: 13.5px;
-      line-height: 1.7;
-      font-family: inherit;
-      resize: vertical;
-    }
-
-    .modal-foot {
-      padding: 14px 22px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-soft);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    /* Toast 提示 */
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
+      top: 68px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
+      transform: translateX(-50%) translateY(-10px);
+      background: #111827;
       color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
       font-size: 13.5px;
-      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 90;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 200;
+      transition: all 0.2s ease;
     }
 
     .toast.show {
@@ -1209,222 +1413,251 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .print-all-view {
+    /* 移动端遮罩 */
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 28;
+    }
+
+    /* 打印视图 */
+    #printAllView {
       display: none;
     }
 
-    @media (max-width: 880px) {
-      .layout {
-        grid-template-columns: 1fr;
-        padding: 0 14px;
-        margin-top: 16px;
+    @media print {
+      .topbar, .sidebar, .content-wrap, .floating-tools, .modal-mask, .lightbox, .toast {
+        display: none !important;
       }
-      .sidebar {
-        position: static;
+      body::before {
+        display: none !important;
       }
-      .card-header, .card-body, .card-footer {
-        padding-left: 18px;
-        padding-right: 18px;
+      #printAllView {
+        display: block !important;
+        padding: 16px;
+      }
+      .print-step {
+        margin-bottom: 24px;
+        page-break-inside: avoid;
+      }
+      .print-step img {
+        max-width: 90%;
+        max-height: 400px;
+        margin-top: 8px;
       }
     }
 
-    @media print {
-      .topbar, .layout, .modal-backdrop, .toast, .lightbox {
-        display: none !important;
+    @media (max-width: 1080px) {
+      .floating-tools {
+        display: none;
       }
-      body {
-        background: #fff;
+      .content-wrap {
+        padding: 22px 24px 64px;
       }
-      .print-all-view {
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
+      }
+      body.mobile-drawer-open .sidebar {
+        transform: translateX(0);
+      }
+      body.mobile-drawer-open .mobile-backdrop {
         display: block;
-        padding: 16px;
-        max-width: 840px;
-        margin: 0 auto;
       }
-      .print-header {
-        border-bottom: 2px solid #2563eb;
-        padding-bottom: 12px;
-        margin-bottom: 18px;
+      .content-wrap {
+        margin-left: 0 !important;
+        padding: 18px 16px 64px;
       }
-      .print-step {
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        padding: 14px 16px;
-        margin-bottom: 14px;
-        break-inside: avoid;
+      .version-pill, .hide-sm {
+        display: none;
       }
-      .print-step h3 {
-        font-size: 15px;
-        margin-bottom: 6px;
-        color: #0f172a;
+      .top-btn.search-btn {
+        min-width: auto;
       }
-      .print-step p, .print-step li {
-        font-size: 12.5px;
-        color: #334155;
+      .substep-figure-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      .print-step ul {
-        padding-left: 18px;
-        margin-top: 6px;
-      }
-      .print-step img {
-        max-width: 100%;
-        max-height: 260px;
-        margin-top: 8px;
-        border-radius: 6px;
-        border: 1px solid #e2e8f0;
+      .article-h1 {
+        font-size: 21px;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- 顶部导航栏 -->
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">PPT</div>
-        <div>
-          <div class="brand-title" id="appTitle">AI PPT 学员入营一步步操作指引</div>
-          <div class="brand-sub">在线实时更新版 · 完整 33 张高清实操图 · 自动保存进度</div>
-        </div>
-      </div>
-
-      <div class="topbar-actions">
-        <div class="progress-pill">
-          <span>总进度 <strong id="progressText">0/10</strong></span>
-          <div class="progress-bar-mini">
-            <div class="progress-bar-mini-fill" id="progressBar"></div>
-          </div>
-        </div>
-        <button class="btn btn-primary" onclick="openReportModal()">📋 生成群汇报</button>
-        <button class="btn btn-outline" onclick="printFullGuide()">🖨️ 导出完整 PDF</button>
-      </div>
+    <div class="topbar-left">
+      <button class="icon-btn" id="toggleSidebarBtn" title="收起 / 展开目录" onclick="toggleSidebar()">☰</button>
+      <div class="manual-title" id="appTitle">AI PPT 实战营入营操作手册</div>
+      <span class="version-pill">GPT + Codex 桌面端版</span>
+    </div>
+    <div class="topbar-right">
+      <button class="top-btn search-btn" onclick="openSearchModal()">
+        <span>🔍 搜索手册</span>
+        <span class="kbd-shortcut hide-sm">⌘K</span>
+      </button>
+      <button class="top-btn hide-sm" onclick="openReportModal()">📋 生成群汇报</button>
+      <button class="top-btn hide-sm" onclick="printFullGuide()">🖨️ 导出PDF</button>
     </div>
   </header>
 
-  <!-- 主体两栏 -->
-  <main class="layout">
-    <!-- 左侧目录 -->
-    <aside class="sidebar">
-      <div class="phase-label">
-        <span>阶段一 · 入营建联</span>
-        <span id="phase1Count">0/1</span>
-      </div>
-      <ul class="step-nav-list" id="phase1Nav"></ul>
+  <div class="mobile-backdrop" onclick="closeMobileDrawer()"></div>
 
-      <div class="phase-label">
-        <span>阶段二 · 电脑环境准备</span>
-        <span id="phase2Count">0/6</span>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span>已学：<strong id="progressPct">0%</strong></span>
+          <span id="progressFraction">0 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
       </div>
-      <ul class="step-nav-list" id="phase2Nav"></ul>
 
-      <div class="phase-label">
-        <span>阶段三 · 下一步接单准备</span>
-        <span id="phase3Count">0/3</span>
-      </div>
-      <ul class="step-nav-list" id="phase3Nav"></ul>
+      <div class="sidebar-scroll" id="sidebarNav"></div>
 
       <div class="sidebar-footer">
-        <button class="btn btn-outline" style="width:100%" onclick="openReportModal()">生成进度汇报发群里</button>
-        <button class="btn btn-ghost" style="width:100%; font-size:12px" onclick="resetProgress()">重置全部勾选进度</button>
+        <span>入营必做进度</span>
+        <strong id="sidebarFooterStat">0 / 10 已学完</strong>
       </div>
     </aside>
 
-    <!-- 右侧主内容卡片 -->
-    <section class="main-card" id="stepCard"></section>
-  </main>
+    <main class="content-wrap">
+      <article class="article" id="articleContainer"></article>
+    </main>
+  </div>
 
-  <!-- 打印/导出 PDF 完整视图 -->
-  <section class="print-all-view" id="printAllView"></section>
+  <!-- 右侧极简悬浮工具条 -->
+  <div class="floating-tools" aria-label="阅读工具条">
+    <button class="float-btn" title="沉浸阅读（收起/展开目录）" onclick="toggleSidebar()">⛶</button>
+    <button class="float-btn" title="卡住求助" onclick="openHelpModal()">提问</button>
+    <button class="float-btn" title="跳到本节验收区" onclick="scrollToVerify()">↓</button>
+    <button class="float-btn" title="回到顶部" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+  </div>
 
-  <!-- 图片放大预览灯箱 -->
+  <!-- 搜索弹窗 -->
+  <div class="modal-mask" id="searchModal" onclick="if(event.target===this) closeModal('searchModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>🔍 搜索手册内容</span>
+        <button class="icon-btn" onclick="closeModal('searchModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input class="search-input" id="searchInput" type="text" placeholder="输入关键词，例如：Codex、买群、虚拟网卡、案例库、口令..." oninput="runSearch(this.value)" />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 求助弹窗 -->
+  <div class="modal-mask" id="helpModal" onclick="if(event.target===this) closeModal('helpModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>💬 遇到卡点怎么最快解决？</span>
+        <button class="icon-btn" onclick="closeModal('helpModal')">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:14.5px; color:#374151; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:#eff4ff; border:1px solid #dbeafe; border-radius:8px; padding:12px 14px;">
+          <strong>第一步：报错先截图问 AI</strong><br/>
+          90% 的安装报错、网络提示，把完整报错截图发给豆包或 ChatGPT，都能秒给解决步骤。
+        </div>
+        <div style="background:#f8fafc; border:1px solid #eaecef; border-radius:8px; padding:12px 14px;">
+          <strong>第二步：卡住随时在群里 @我叫易燃</strong><br/>
+          发清晰截图 + 你正在做第几步，易燃老师每晚集中回复；需要远程排查请提前打开第 2 步装好的 <strong>UU 远程</strong>。
+        </div>
+        <div style="background:#f8fafc; border:1px solid #eaecef; border-radius:8px; padding:12px 14px;">
+          <strong>第三步：进种子接单群 / 入营对接找助理「家铭」</strong><br/>
+          拉 2~3 个优质种子接单群、入营流程对接可直接微信私信助理 <strong>家铭</strong>。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 群汇报弹窗 -->
+  <div class="modal-mask" id="reportModal" onclick="if(event.target===this) closeModal('reportModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>📋 生成交付小群进度汇报</span>
+        <button class="icon-btn" onclick="closeModal('reportModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#6b7280; margin-bottom:10px;">系统已自动汇总你的当前进度与接单群数量，点击下方按钮复制后直接发到交付小群即可：</p>
+        <textarea class="report-textarea" id="reportPreview" readonly></textarea>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
+          <button class="nav-btn" onclick="closeModal('reportModal')">关闭</button>
+          <button class="nav-btn primary-done" onclick="copyReportText()">一键复制汇报</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片放大灯箱 -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightboxImg" src="" alt="放大预览" />
   </div>
 
-  <!-- 汇报弹窗 -->
-  <div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeReportModal()">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>📋 一键生成群内进度汇报</h3>
-        <button class="btn btn-ghost" onclick="closeReportModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="input-row">
-          <label for="studentNameInput">你的昵称 / 姓名（选填，方便老师登记）</label>
-          <input id="studentNameInput" type="text" placeholder="例如：小明" oninput="updateReportText()" />
-        </div>
-        <div class="input-row">
-          <label>汇报内容预览（可直接复制发微信群或交付小群）</label>
-          <textarea id="reportPreview" class="report-preview" readonly></textarea>
-        </div>
-      </div>
-      <div class="modal-foot">
-        <button class="btn btn-outline" onclick="closeReportModal()">关闭</button>
-        <button class="btn btn-primary" onclick="copyReportText()">一键复制汇报文案</button>
-      </div>
-    </div>
-  </div>
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-  <!-- Toast 提示 -->
-  <div class="toast" id="toast">已复制到剪贴板</div>
+  <!-- 打印完整视图 -->
+  <div id="printAllView"></div>
 
   <script>
-    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "gem_buy": "./images/gem_buy.jpg", "gem_01": "./images/gem_01.jpg", "gem_02": "./images/gem_02.jpg", "gem_03": "./images/gem_03.jpg", "gem_04": "./images/gem_04.jpg", "gem_05": "./images/gem_05.jpg", "gem_06": "./images/gem_06.jpg", "gem_07": "./images/gem_07.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg", "cmfa_01": "./images/cmfa_01.jpg", "cmfa_02": "./images/cmfa_02.jpg", "cmfa_03": "./images/cmfa_03.jpg", "cmfa_04": "./images/cmfa_04.jpg", "cmfa_05": "./images/cmfa_05.jpg", "cmfa_06": "./images/cmfa_06.jpg", "grp_01": "./images/grp_01.jpg", "grp_02": "./images/grp_02.png"};
+    const EMBEDDED_IMAGES = {"net_01": "./images/net_01.jpg", "net_02": "./images/net_02.jpg", "net_03": "./images/net_03.jpg", "net_04": "./images/net_04.jpg", "net_05": "./images/net_05.jpg", "net_06": "./images/net_06.jpg", "net_07": "./images/net_07.jpg", "net_08": "./images/net_08.jpg", "net_09": "./images/net_09.jpg", "net_10": "./images/net_10.jpg", "net_11": "./images/net_11.jpg", "net_12": "./images/net_12.jpg", "wcl_1": "./images/wcl_01.jpg", "wcl_2": "./images/wcl_02.png", "wcl_3": "./images/wcl_03.jpg", "wcl_4": "./images/wcl_04.png", "wcl_5": "./images/wcl_05.png", "ag_01": "./images/ag_01.jpg", "ag_02": "./images/ag_02.jpg", "cmfa_01": "./images/cmfa_01.jpg", "cmfa_02": "./images/cmfa_02.jpg", "cmfa_03": "./images/cmfa_03.jpg", "cmfa_04": "./images/cmfa_04.jpg", "cmfa_05": "./images/cmfa_05.jpg", "cmfa_06": "./images/cmfa_06.jpg", "grp_01": "./images/grp_01.jpg", "grp_02": "./images/grp_02.png"};
 
-    /**
-     * ============================================================
-     * 【配置区】全部核心网址均已填好，离线单文件双击即可使用
-     * ============================================================
-     */
     const CONFIG = {
-      title: "AI PPT 学员入营一步步操作指引",
+      title: "AI PPT 实战营入营操作手册",
+      assistantName: "家铭",
+      mentorName: "易燃",
+      deliveryGroupName: "交付小群",
       doubaoUrl: "https://www.doubao.com/",
       workBuddyUrl: "https://www.workbuddy.ai/",
       uuRemoteUrl: "https://uuyc.163.com/",
+      wechatBridgeUrl: "https://github.com/freestylefly/WeChatBridge",
       networkRegisterUrl: "https://feifeigo.us/auth/register?code=517aa31749",
       ipCheckUrl: "https://ip.net.coffee/claude/",
       clashMetaAndroidUrl: "https://github.com/MetaCubeX/ClashMetaForAndroid/releases",
-      geminiBuyUrl: "https://hongyuhub.com?from=53272",
-      googleLoginUrl: "https://accounts.google.com/",
-      twoFaUrl: "https://2fa.fun/",
-      geminiUrl: "https://gemini.google.com/app",
-      wechatBridgeUrl: "https://github.com/freestylefly/WeChatBridge",
-      antigravityUrl: "https://antigravity.google/",
-      antigravityZhUrl: "https://github.com/Ace2025001/antigravity-desktop-zhcn",
-      antigravityVideoUrl: "https://www.bilibili.com/video/BV1bJy6zoEk3/",
-      assistantName: "家铭",
-      mentorName: "易燃",
-      deliveryGroupName: "交付小群"
+      gptBuyUrl: "https://wzyp.cn/shop/ai2you",
+      chatgptUrl: "https://chatgpt.com/",
+      codexUrl: "https://openai.com/codex/",
+      part2GuideUrl: "https://1049922812-lab.github.io/kb-portal-m9k4/#yr2026",
+      part2GuideCode: "yr2026",
+      caseLibUrl: "https://pan.baidu.com/s/1dpgi5UMiTRzKcFjymk0L9A?pwd=vpsw",
+      caseLibCode: "vpsw"
     };
 
-    const PHASE_NAMES = {
-      1: "阶段一 · 入营建联",
-      2: "阶段二 · 电脑环境准备",
-      3: "阶段三 · 下一步接单准备"
+    const PHASE_META = {
+      1: { name: "阶段一 · 入营建联（必做）", short: "阶段一 · 入营建联" },
+      2: { name: "阶段二 · 电脑环境与 Codex 配置", short: "阶段二 · 环境与 Codex" },
+      3: { name: "阶段三 · 接单渠道与商单实战", short: "阶段三 · 接单与实战" }
     };
 
     const STEPS = [
       {
         id: 1,
         phase: 1,
-        shortTitle: "添加助理家铭 & 带教老师易燃",
-        navTag: "入营第一步",
+        shortTitle: "01 添加助理家铭 & 带教老师易燃",
+        navSub: "入营第一步 · 建立对接",
         title: "第一步：添加助理「家铭」与带教老师「易燃」",
-        summary: "入营后的第一件事：先加上助理和带教老师好友，确保后续拉接单群、获取资料包以及实操答疑都能第一时间对接上。",
+        summary: "入营后的第一件事：先加上助理和带教老师好友并进交付小群，确保后续拉种子接单群、领环境包以及实操答疑都能第一时间对接上。",
         contacts: [
           {
             avatar: "铭",
             role: "入营助理",
             name: "家铭",
-            desc: "负责学员入营对接、先拉你进 2~3 个优质 PPT 种子接单群（后续可通过群内买群快速扩充渠道）以及日常进度同步。",
+            desc: "负责学员入营对接、先拉你进 2~3 个优质 PPT 种子接单群（后续通过群内买群快速扩充渠道）以及日常进度同步。",
             isMentor: false
           },
           {
             avatar: "燃",
             role: "带教老师",
             name: "易燃",
-            desc: "负责核心 AI PPT 制作方法、Gemini 资料包导入教学，以及交付与商单实操带教。",
+            desc: "负责核心 AI PPT / Codex 制作方法、v4 环境包与案例库带教，以及商单实操答疑（卡住可群内 @我叫易燃，每晚集中回复）。",
             isMentor: true
           }
         ],
@@ -1433,55 +1666,47 @@
           "发送好友申请时建议备注自己的微信昵称/姓名（例如：AI PPT 学员-小明），方便老师快速通过并登记。",
           "确认两位都已成功加上好友并拉入对应的【交付小群】后，即可进入下一阶段配置电脑环境。"
         ],
-        callout: {
-          type: "info",
-          text: "先建联再配置环境！这样接下来在装软件、配网络或登 Gemini 遇到任何卡点，都能第一时间找到老师协助处理。"
-        },
+        verifyText: "微信通讯录里已同时加上助理【家铭】和带教老师【易燃】，并确认自己已经在【交付小群】内。",
+        troubleshoot: [
+          "没找到老师二维码？先翻一下入营通知群公告或群置顶消息。",
+          "发完好友申请还没通过？先备注好姓名并直接继续做 <span class='jump-link' onclick='goToStep(2)'>第 2 步：下载豆包与 WorkBuddy</span>，不耽误进度。"
+        ],
         checks: [
           "已添加助理【家铭】为好友",
-          "已添加带教老师【易燃】为好友"
+          "已添加带教老师【易燃】为好友，并确认进入交付小群"
         ]
       },
       {
         id: 2,
         phase: 2,
-        shortTitle: "下载豆包、WorkBuddy 与 UU 远程",
-        navTag: "网页端直接下载",
+        shortTitle: "02 下载豆包、WorkBuddy 与 UU 远程",
+        navSub: "三款必备电脑客户端",
         title: "第二步：下载安装豆包、WorkBuddy 与 UU 远程",
-        summary: "先在电脑上安装这三款必备客户端，后续下载微信流插件、日常制作 PPT 以及老师远程协助排查都会用到。",
-        guides: [
-          "点击下方「豆包官网」入口，在网页端直接下载并安装豆包电脑客户端。",
-          "点击下方「WorkBuddy 官网」入口，在网页端直接下载并安装 WorkBuddy 电脑客户端。",
-          "点击下方「UU 远程官网」入口，下载并安装网易 UU 远程电脑客户端（方便后续遇到卡点时老师远程协助）。",
-          "安装完成后，分别打开豆包、WorkBuddy 与 UU 远程登录账号，确认都能正常运行。"
-        ],
+        summary: "先在电脑上装好这三款必备客户端：豆包用于日常快速查错、WorkBuddy 用于自动装工具、UU 远程用于卡点时老师远程协助排查。",
         resources: [
           {
-            name: "🌐 豆包官网（网页端下载）",
-            desc: CONFIG.doubaoUrl,
-            url: CONFIG.doubaoUrl,
-            btnText: "打开豆包官网 →",
-            copyUrl: true
+            name: "🌐 1. 豆包官网（电脑端下载）",
+            url: CONFIG.doubaoUrl
           },
           {
-            name: "🛠️ WorkBuddy 官网（网页端下载）",
-            desc: CONFIG.workBuddyUrl,
-            url: CONFIG.workBuddyUrl,
-            btnText: "打开 WorkBuddy 官网 →",
-            copyUrl: true
+            name: "🛠️ 2. WorkBuddy 官网（电脑端下载）",
+            url: CONFIG.workBuddyUrl
           },
           {
-            name: "🖥️ UU 远程官网（网页端下载）",
-            desc: CONFIG.uuRemoteUrl,
-            url: CONFIG.uuRemoteUrl,
-            btnText: "打开 UU 远程官网 →",
-            copyUrl: true
+            name: "🖥️ 3. 网易 UU 远程官网（电脑端下载）",
+            url: CONFIG.uuRemoteUrl
           }
         ],
-        callout: {
-          type: "info",
-          text: "小贴士：请务必在电脑端（Windows / Mac）完成这三款软件的安装；提前装好 UU 远程，后续配网络或导入资料包卡住时老师可以直接帮你远程搞定！"
-        },
+        guides: [
+          "依次点击上方三个官网入口，下载并安装对应自己电脑系统（Windows / Mac）的客户端。",
+          "安装完成后分别打开登录账号，确认三个软件都能正常启动。",
+          "提前装好 UU 远程非常关键：后面配置网络或 Codex 遇到卡点时，老师可以第一时间远程帮你搞定。"
+        ],
+        verifyText: "电脑桌面上已经装好「豆包」「WorkBuddy」「UU 远程」三款软件，且都能正常打开登录。",
+        troubleshoot: [
+          "Windows 安装时弹出安全拦截？点击弹窗里的「更多信息 → 仍要运行」。",
+          "Mac 提示无法打开？右键安装包点「打开」，或在「系统设置 → 隐私与安全性」里点「仍要打开」。"
+        ],
         checks: [
           "已完成「豆包」电脑端下载并能正常打开",
           "已完成「WorkBuddy」电脑端下载并能正常打开",
@@ -1491,116 +1716,109 @@
       {
         id: 3,
         phase: 2,
-        shortTitle: "安装与使用「微信流」",
-        navTag: "提示词 + 5 张实操图",
+        shortTitle: "03 安装与使用「微信流」",
+        navSub: "提示词 + 5 张实操图",
         title: "第三步：安装并使用 WeChatBridge（微信流）",
-        summary: "先用下方提示词让 WorkBuddy 直接前往指定 GitHub 仓库下载并安装 WeChatBridge（微信流），再跟着内置的 5 张实操图学会一键把微信聊天记录打包成 Zip 喂给 AI！",
+        summary: "用下方提示词让 WorkBuddy 自动帮你下载并安装微信流，再照着 5 张实操图学会一键把客户微信聊天记录打包成 Zip 喂给 Codex / AI！",
         promptBox: {
-          label: "👇 第一步安装：打开第二步装好的 WorkBuddy，点击下方文本即可一键复制并发送",
+          label: "</> 安装指令（发给第二步装好的 WorkBuddy）",
           content: "请根据我的网络环境，直接前往 https://github.com/freestylefly/WeChatBridge 下载并安装 WeChatBridge（微信流）这个APP。安装完后，帮我检查我能否正常使用这个软件。"
         },
         resources: [
           {
-            name: "📦 WeChatBridge（微信流）GitHub 下载地址",
-            desc: CONFIG.wechatBridgeUrl,
-            url: CONFIG.wechatBridgeUrl,
-            btnText: "打开 GitHub 下载页 →",
-            copyUrl: true
+            name: "📦 WeChatBridge（微信流）GitHub 仓库",
+            url: CONFIG.wechatBridgeUrl
           }
         ],
         substeps: [
           {
-            code: "使用 STEP 1",
+            code: "STEP 1",
             title: "首次必做：在微信流「入口」开启剪贴板开关",
             items: [
               "打开安装好的 <strong>WeChatBridge（微信流）</strong>，点击左侧菜单栏的 <span class='kbd-tag'>入口</span>。",
               "务必将下方的 <span class='kbd-tag'>分批收集到微信流</span> 和 <span class='kbd-tag'>复制到剪贴板</span> 两个开关点开（变成绿色）。"
             ],
             noteType: "warn",
-            note: "⚠️ 微信流入口记得勾选「复制到剪贴板」！这样无论你在 Gemini、Claude 还是豆包里，都能直接粘贴成 Zip 压缩包。如果微信菜单没出现入口，点界面底部「入口没有出现在微信菜单里？」按提示授权即可。",
+            note: "⚠️ 微信流入口记得勾选「复制到剪贴板」！这样无论你在 Codex、ChatGPT 还是豆包里，都能直接粘贴成 Zip 压缩包。如果微信菜单没出现入口，点界面底部「入口没有出现在微信菜单里？」按提示授权即可。",
             images: [
-              { key: "wcl_1", caption: "图 1：在微信流「入口」开启「分批收集到微信流」和「复制到剪贴板」（点击可放大）" }
+              { key: "wcl_1", caption: "图 1：在微信流「入口」开启「分批收集到微信流」和「复制到剪贴板」" }
             ]
           },
           {
-            code: "使用 STEP 2",
+            code: "STEP 2",
             title: "在微信聊天窗口右键点击「转发...」",
             items: [
-              "在电脑微信中找到客户发来的需求聊天记录（支持单条、合并转发的聊天记录卡片，也支持先多选多条消息）。",
+              "在电脑微信中找到客户发来的需求聊天记录（支持单条、合并转发卡片，也支持先多选多条消息）。",
               "鼠标<strong>右键点击</strong>该聊天记录，选择 <span class='kbd-tag'>转发...</span>。"
             ],
             images: [
-              { key: "wcl_2", caption: "图 2：右键点击聊天记录选择「转发...」（点击可放大）" }
+              { key: "wcl_2", caption: "图 2：右键点击聊天记录选择「转发...」" }
             ]
           },
           {
-            code: "使用 STEP 3",
+            code: "STEP 3",
             title: "在转发弹窗顶部点击「其他应用」",
             items: [
               "弹出微信“发送给”窗口后，不用选好友或群聊，直接点击左侧上方的蓝色按钮 <span class='kbd-tag'>其他应用</span>。"
             ],
             images: [
-              { key: "wcl_3", caption: "图 3：在微信转发弹窗点击顶部「其他应用」（点击可放大）" }
+              { key: "wcl_3", caption: "图 3：在微信转发弹窗点击顶部「其他应用」" }
             ]
           },
           {
-            code: "使用 STEP 4",
+            code: "STEP 4",
             title: "在应用列表中选择「复制到剪贴板」",
             items: [
               "在弹出的菜单中，找到绿色微信流图标对应的 <span class='kbd-tag'>复制到剪贴板</span> 并点击。",
               "如果要汇总多个聊天窗口的资料，可先点 <span class='kbd-tag'>分批收集到微信流</span>，收齐后再一起打包发送。"
             ],
             images: [
-              { key: "wcl_4", caption: "图 4：选择微信流提供的「复制到剪贴板」（点击可放大）" }
+              { key: "wcl_4", caption: "图 4：选择微信流提供的「复制到剪贴板」" }
             ]
           },
           {
-            code: "使用 STEP 5",
+            code: "STEP 5",
             title: "切到 AI 对话框直接粘贴，自动出现 Zip 压缩包",
             items: [
-              "切换到你的 AI 对话框（Gemini / Claude / WorkBuddy / 豆包均可），直接按 <span class='kbd-tag'>Cmd + V</span>（Mac）或 <span class='kbd-tag'>Ctrl + V</span>（Windows）粘贴。",
-              "聊天记录与附件会自动以 <strong>Zip归档.zip</strong> 压缩包的形式出现在对话框中，直接发送给 AI 就能一键解析全部客户需求！"
+              "切换到你的 AI 工具对话框（Codex / ChatGPT / WorkBuddy / 豆包均可），直接按 <span class='kbd-tag'>Cmd + V</span>（Mac）或 <span class='kbd-tag'>Ctrl + V</span>（Windows）粘贴。",
+              "聊天记录与附件会自动以 <strong>Zip归档.zip</strong> 压缩包形式出现，直接发给 AI 就能一键解析全部客户需求！"
             ],
             images: [
-              { key: "wcl_5", caption: "图 5：粘贴后即可以「Zip归档.zip」压缩包形式出现在 AI 对话框中（点击可放大）" }
+              { key: "wcl_5", caption: "图 5：粘贴后自动生成「Zip归档.zip」压缩包，一键丢给 AI 解析" }
             ]
           }
         ],
+        verifyText: "在微信里右键转发一段测试聊天记录 → 点「其他应用」→「复制到剪贴板」，切到任意 AI 对话框粘贴能成功出现 Zip 压缩包。",
+        troubleshoot: [
+          "WorkBuddy 下载 GitHub 很慢或失败？先去做 <span class='jump-link' onclick='goToStep(4)'>第 4 步：部署网络环境</span>，连上梯子后再让 WorkBuddy 重装一次。",
+          "微信转发弹窗里看不到「其他应用」？把电脑微信升级到最新版本，并回到上方 STEP 1 检查两个绿色开关是否已打开。"
+        ],
         checks: [
-          "已将提示词发给 WorkBuddy，并成功安装 WeChatBridge（微信流）",
-          "已在微信流「入口」开启「复制到剪贴板」与「分批收集到微信流」",
-          "已实际测试：右键转发 → 其他应用 → 复制到剪贴板 → 粘贴出 Zip归档.zip"
+          "已成功安装 WeChatBridge（微信流）",
+          "已在「入口」开启「复制到剪贴板」与「分批收集到微信流」",
+          "已实测粘贴出 Zip归档.zip"
         ]
       },
       {
         id: 4,
         phase: 2,
-        shortTitle: "部署好网络环境",
-        navTag: "电脑 8 步 + 手机 Clash Meta",
+        shortTitle: "04 部署好网络环境（电脑 + 手机）",
+        navSub: "保姆级 8 步 12 图 + 手机扩展",
         title: "第四步：小白零基础网络配置（电脑 8 步 + 手机端扩展）",
-        summary: "约 5 分钟完成电脑端配置（12 张实操图对照），配置成功后还可在最下方 STEP 9 顺手把安卓手机版 Clash Meta 一并装好，实现电脑手机同步联网！",
+        summary: "约 5 分钟完成电脑端科学上网配置（12 张实操图逐一步对照），配置好后还能在最下方 STEP 9 顺手把安卓手机版 Clash Meta 一并装好。",
         resources: [
           {
-            name: "🔗 1. 专属注册地址（先点这个）",
-            desc: CONFIG.networkRegisterUrl,
+            name: "🔗 1. feifeigo 专属注册地址（先点这个）",
             url: CONFIG.networkRegisterUrl,
-            btnText: "打开专属注册页 →",
-            copyUrl: true,
             highlight: true
           },
           {
-            name: "🧪 2. Claude IP 纯净度检测（第 8 步用）",
-            desc: CONFIG.ipCheckUrl,
-            url: CONFIG.ipCheckUrl,
-            btnText: "打开 IP 检测页 →",
-            copyUrl: true
+            name: "🧪 2. IP 纯净度检测网址（STEP 8 验收用）",
+            url: CONFIG.ipCheckUrl
           },
           {
             name: "📱 3. 安卓手机版 Clash Meta 官方下载（GitHub）",
-            desc: CONFIG.clashMetaAndroidUrl,
-            url: CONFIG.clashMetaAndroidUrl,
-            btnText: "打开 GitHub Releases →",
-            copyUrl: true
+            url: CONFIG.clashMetaAndroidUrl
           }
         ],
         substeps: [
@@ -1608,418 +1826,310 @@
             code: "STEP 1",
             title: "点击专属链接注册账号",
             items: [
-              `点击下方网址复制并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.networkRegisterUrl}', '专属注册网址已复制！')">${CONFIG.networkRegisterUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
+              `点击复制专属注册网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.networkRegisterUrl}', '专属注册网址已复制！')">${CONFIG.networkRegisterUrl} <span class="copy-inline-tip">📋 复制</span></span>`,
               "<strong>用户名/昵称</strong>：随便填一个好记的英文或拼音",
               "<strong>邮箱</strong>：填你常用的邮箱（推荐 QQ 邮箱）",
-              "<strong>验证码</strong>：先点右侧 <span class='kbd-tag'>获取</span> 按钮，再去邮箱找验证码填入（没收到请翻一下垃圾箱）",
-              "<strong>登录密码 / 重复密码</strong>：设置一个自己记得住的密码",
-              "<strong>邀请码</strong>：通过上面专属链接进来会自动填好，无需修改"
+              "<strong>验证码</strong>：先点右侧 <span class='kbd-tag'>获取</span> 按钮，再去邮箱找验证码填入（没收到翻一下垃圾箱）",
+              "<strong>登录密码 / 重复密码</strong>：设置一个自己记得住的密码（邀请码通过专属链接进来会自动填好，无需改动）"
             ],
             noteType: "warn",
-            note: "⚠️ 关键一步：填完信息后，务必先勾选最下面的小圆圈「我已阅读并同意 服务条款与隐私政策」，再点击蓝色的「注册新账户」按钮，否则会提交失败。",
+            note: "⚠️ 关键一步：填完信息后，务必先勾选最下面的小圆圈「我已阅读并同意 服务条款与隐私政策」，再点击蓝色的「注册新账户」按钮。",
             images: [
-              { key: "net_01", caption: "图 1：填写注册信息并勾选服务条款后点击注册（点击可放大）" }
+              { key: "net_01", caption: "图 1：填写注册信息并勾选服务条款后点击注册" }
             ]
           },
           {
             code: "STEP 2",
             title: "登录用户中心",
             items: [
-              "注册成功后，如果页面没有自动跳转，输入刚刚注册的邮箱和密码，点击 <span class='kbd-tag'>登录</span> 进入用户中心。"
+              "注册成功后如未自动跳转，输入刚刚注册的邮箱和密码，点击 <span class='kbd-tag'>登录</span> 进入用户中心。"
             ],
             images: [
-              { key: "net_02", caption: "图 2：输入刚注册的邮箱和密码登录（点击可放大）" }
+              { key: "net_02", caption: "图 2：输入刚注册的邮箱和密码登录" }
             ]
           },
           {
             code: "STEP 3",
             title: "进入商店并选择「按量付费」线路",
             items: [
-              "登录进入“用户中心”后，点击顶部导航栏的 <span class='kbd-tag'>商店</span> → <span class='kbd-tag'>商品</span>。",
-              "在“第一步：选择线路”一栏，点击切换到 <span class='kbd-tag'>按量付费</span>（建议新手先从按量付费开始，不限到期时间、用完为止，后续需求大再升级其他套餐）。"
+              "进入“用户中心”后，点击顶部导航栏的 <span class='kbd-tag'>商店</span> → <span class='kbd-tag'>商品</span>。",
+              "在“第一步：选择线路”一栏，点击切换到 <span class='kbd-tag'>按量付费</span>（新手推荐先从按量付费开始，不限到期时间、用完为止）。"
             ],
             images: [
-              { key: "net_03", caption: "图 3：在顶部导航栏依次点击「商店 → 商品」（点击可放大）" },
-              { key: "net_04", caption: "图 4：点击切换至「按量付费」节点标签（点击可放大）" }
+              { key: "net_03", caption: "图 3：点击顶部导航栏「商店 → 商品」" },
+              { key: "net_04", caption: "图 4：切换至「按量付费」线路" }
             ]
           },
           {
             code: "STEP 4",
             title: "花 1 元买体验包并返回主页",
             items: [
-              "找到第一个 <strong>「1G 流量 · 新用户体验（¥1.00）」</strong>，先买 1 元测试确认能正常使用，后续稳定了再按需购买 130G（¥18.90）或 210G（¥28.90）套餐。",
-              "鼠标往下滑动，点击该套餐卡片底部的购买/下单按钮，按提示完成扫码支付。",
-              "支付成功后，点击顶部最左侧的 <span class='kbd-tag'>主页</span> 返回用户中心（此时页面上会出现绿色 <span class='kbd-tag'>生效中</span> 的套餐状态）。"
+              "找到第一个 <strong>「1G 流量 · 新用户体验（¥1.00）」</strong>，先花 1 元测试确认能稳定使用，后续再按需买 130G（¥18.90）或 210G（¥28.90）套餐。",
+              "下滑点击购买并扫码支付，支付成功后点击左上角 <span class='kbd-tag'>主页</span> 返回用户中心（看到绿色 <span class='kbd-tag'>生效中</span> 即成功）。"
             ],
             images: [
-              { key: "net_05", caption: "图 5：先选择 ¥1.00 的 1G 新用户体验套餐，下滑点击购买并付款（点击可放大）" },
-              { key: "net_06", caption: "图 6：购买完成后，点击左上角「主页」返回用户中心（点击可放大）" }
+              { key: "net_05", caption: "图 5：选择 ¥1.00 的 1G 新用户体验套餐并支付" },
+              { key: "net_06", caption: "图 6：购买完成后点左上角「主页」返回用户中心" }
             ]
           },
           {
             code: "STEP 5",
             title: "下载并安装客户端软件（Clash Verge Rev）",
             items: [
-              "在“用户中心”页面一直往下拉，找到客户端下载区域。",
-              "<strong>Windows 电脑</strong>：直接点击 Windows 栏里 <strong>Clash Verge Rev</strong> 右侧的蓝色 <span class='kbd-tag'>下载</span> 按钮，下完双击安装（如系统弹出安全拦截提示，点「更多信息 → 仍要运行」）。",
-              "<strong>苹果 Mac 电脑</strong>：先点开下方的 macOS 折叠栏再下载（M1/M2/M3/M4 芯片选 <strong>Apple Silicon / arm64</strong> 版，老款 Intel 芯片选 <strong>Intel / x64</strong> 版），安装后拖进「应用程序」打开。",
-              "安装完成后，先打开 Clash Verge 软件放着备用。"
+              "在“用户中心”一直往下拉找到客户端下载区域。",
+              "<strong>Windows 电脑</strong>：点 Windows 栏里 <strong>Clash Verge Rev</strong> 右侧的蓝色 <span class='kbd-tag'>下载</span> 按钮，下完双击安装。",
+              "<strong>苹果 Mac 电脑</strong>：展开 macOS 折叠栏下载（M1~M4 芯片选 <strong>Apple Silicon / arm64</strong>，老款 Intel 选 <strong>x64</strong>），拖入「应用程序」打开。"
             ],
             images: [
-              { key: "net_07", caption: "图 7：下拉用户中心，按电脑系统（Windows / macOS）下载并安装 Clash Verge Rev（点击可放大）" }
+              { key: "net_07", caption: "图 7：按电脑系统下载并安装 Clash Verge Rev" }
             ]
           },
           {
             code: "STEP 6",
             title: "复制专属订阅地址并导入客户端",
             items: [
-              "回到网页“用户中心”，往上滑找到「快速配置 → 您的专属订阅地址」，点击右侧蓝色的 <span class='kbd-tag'>复制</span> 按钮。",
-              "切换到 Clash Verge 软件：① 点击左侧菜单栏的 <span class='kbd-tag'>订阅</span>；② 在顶部「订阅文件链接」输入框里右键粘贴刚复制的地址；③ 点击右侧的 <span class='kbd-tag'>导入</span> 按钮。",
-              "下方出现名为 <strong>feifeigo</strong> 的卡片即代表导入成功。请用鼠标左键<strong>点一下这个 feifeigo 卡片</strong>，确保它左侧亮起蓝条处于选中状态。"
+              "回到网页“用户中心”顶部找到「快速配置 → 您的专属订阅地址」，点击右侧蓝色 <span class='kbd-tag'>复制</span>。",
+              "切换到 Clash Verge：① 点左侧 <span class='kbd-tag'>订阅</span>；② 在顶部输入框粘贴地址；③ 点右侧 <span class='kbd-tag'>导入</span>。",
+              "下方出现 <strong>feifeigo</strong> 卡片即导入成功，<strong>左键点一下该卡片</strong>确保左侧亮起蓝条处于选中状态。"
             ],
             noteType: "warn",
-            note: "🔒 隐私提醒：专属订阅地址相当于你的账号钥匙，切勿截图或直接转发给他人，否则别人会消耗你的流量。",
+            note: "🔒 隐私提醒：专属订阅地址相当于你的账号钥匙，切勿截图或转发给他人。",
             images: [
-              { key: "net_08", caption: "图 8：在网页用户中心点击「复制」获取你的专属订阅地址（点击可放大）" },
-              { key: "net_09", caption: "图 9：在 Clash Verge 中依次点击「订阅 → 粘贴链接 → 导入」，出现 feifeigo 卡片并点击选中（点击可放大）" }
+              { key: "net_08", caption: "图 8：在用户中心复制专属订阅地址" },
+              { key: "net_09", caption: "图 9：在 Clash Verge 中导入并点击选中 feifeigo 卡片" }
             ]
           },
           {
             code: "STEP 7",
             title: "开启系统代理 + 手动挑选「洛杉矶」节点",
             items: [
-              "点击 Clash Verge 左侧菜单栏的 <span class='kbd-tag'>首页</span>。",
-              "找到下方“网络设置”中的 <span class='kbd-tag'>系统代理</span>，点击右侧开关，让开关变成<strong>蓝色开启状态</strong>。",
-              "在右侧“当前节点”卡片中，点击下方 <span class='kbd-tag'>节点</span> 下拉框，手动选择一个带<strong>「洛杉矶」</strong>字样的美国节点。"
+              "点击 Clash Verge 左侧 <span class='kbd-tag'>首页</span>，把下方 <span class='kbd-tag'>系统代理</span> 开关打开（变为蓝色）。",
+              "在右侧“当前节点”卡片中，点击 <span class='kbd-tag'>节点</span> 下拉框，手动挑选一个带 <strong>「洛杉矶」</strong> 字样的美国节点。"
             ],
             noteType: "danger",
-            note: "🚨 重要避坑（务必看清）：按量付费套餐同时包含美国和香港节点，Claude AI / Gemini 不支持香港地区！请务必手动挑选「洛杉矶」节点，不要选香港节点。如果发现选完过一段时间被自动切回香港，可先把上面的「代理组」下拉框从「自动选择」切换为手动/节点选择，再挑选洛杉矶节点。",
+            note: "🚨 重要避坑：OpenAI / ChatGPT / Codex 均不支持香港地区！请务必手动挑选「洛杉矶」等美国节点，不要选香港节点。如果发现被自动切回香港，把上方代理组从「自动选择」切为手动选择后再选洛杉矶。",
             images: [
-              { key: "net_10", caption: "图 10：点击左侧「首页」，点击打开下方的「系统代理」开关（点击可放大）" },
-              { key: "net_11", caption: "图 11：确认系统代理已变为蓝色开启状态，并在右侧「节点」下拉框中挑选洛杉矶节点（点击可放大）" }
+              { key: "net_10", caption: "图 10：在首页打开「系统代理」开关" },
+              { key: "net_11", caption: "图 11：确认系统代理变蓝，并手动挑选洛杉矶美国节点" }
             ]
           },
           {
             code: "STEP 8",
             title: "检测 IP 纯净度（验证配置成功）",
             items: [
-              `点击复制检测网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.ipCheckUrl}', 'IP 检测网址已复制！')">${CONFIG.ipCheckUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
-              "确认顶部停留在「Claude AI IP 检测」，等待几秒加载完成后重点看两个指标：",
-              "① <strong>Claude 支持地区</strong>：显示绿色 <span class='kbd-tag'>正常</span>（地区为 United States 美国）；",
-              "② <strong>CLAUDE AI 信任评分</strong>：<strong>大于 80 分</strong>即可正常稳定使用。"
+              `点击复制检测网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.ipCheckUrl}', 'IP 检测网址已复制！')">${CONFIG.ipCheckUrl} <span class="copy-inline-tip">📋 复制</span></span>`,
+              "等待几秒加载完成，确认显示地区为 <strong>United States（美国）正常</strong> 且信任评分 <strong>大于 80 分</strong> 即大功告成！"
             ],
-            noteType: "tip",
-            note: "💡 异常排查兜底：① 如果网页打不开，检查 STEP 7 的「系统代理」开关是否已变蓝开启；② 如果显示地区不支持（例如香港）或信任评分低于 80 分，回到 Clash Verge 的「首页 → 节点」换一个其他的洛杉矶节点，刷新网页重测即可。",
             images: [
-              { key: "net_12", caption: "图 12：访问 ip.net.coffee/claude/，看到地区正常且信任评分 > 80 分即配置大功告成（点击可放大）" }
+              { key: "net_12", caption: "图 12：地区显示美国正常且信任评分 > 80 分即配置成功" }
             ]
           },
           {
             code: "STEP 9（安卓手机可选）",
-            title: "手机端同步配置：下载 Clash Meta APK → 微信传到手机 → 粘贴 feifeigo 订阅启动（6 张实操图）",
+            title: "手机端同步配置：Clash Meta APK 实操 6 步",
             items: [
-              `<strong>① 电脑下载 APK</strong>：确认电脑已连上网络后，点击复制 Clash Meta 官方 GitHub 下载页并在电脑浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.clashMetaAndroidUrl}', 'Clash Meta 下载页网址已复制！')">${CONFIG.clashMetaAndroidUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
-              "<strong>② 选对安装包</strong>：在最新版本下方的 <span class='kbd-tag'>Assets</span> 中，优先下载带 <strong><code>arm64-v8a-release.apk</code></strong> 的版本（现代安卓/鸿蒙手机通用；不确定机型可直接选 <strong><code>universal-release.apk</code></strong> 通用版）。",
-              "<strong>③ 微信传到手机安装</strong>：将 <code>.apk</code> 发到电脑微信 <span class='kbd-tag'>文件传输助手</span> → 在手机微信下载后点「用其他应用打开 → 软件包安装程序」安装（如微信在文件名后自动加了 <code>.1</code> 变成 <code>.apk.1</code>，去手机「文件管理」删掉末尾 <code>.1</code> 再点安装）。",
-              "<strong>④ 手机端导入 feifeigo 专属订阅（对照下方 6 张图）</strong>：把电脑上 <code>feifeigo</code> 网站的<strong>专属订阅链接</strong>发到微信复制到手机 → 打开 Clash Meta 点 <span class='kbd-tag'>配置</span>（图 1）→ 点右上角 <span class='kbd-tag'>+</span> 选 URL（图 2）→ 点 <span class='kbd-tag'>URL</span> 右侧编辑图标（图 3）→ <strong>把 feifeigo 网站的专属链接粘贴到「配置 URL」框内</strong>点确认，再点右上角软盘图标保存（图 4）。",
-              "<strong>⑤ 选中配置并启动</strong>：保存后配置列表会多出一个可选项，点左侧圆圈选中它（图 5）→ 返回首页点击 <span class='kbd-tag'>已停止 / 点此启动</span>（图 6，首次允许 VPN 权限），启动后进入「代理」挑选 <strong>「洛杉矶」</strong> 节点即可！"
+              `<strong>① 电脑下载 APK</strong>：在电脑打开 <span class="copy-inline" onclick="copyEl(this, '${CONFIG.clashMetaAndroidUrl}', 'Clash Meta 下载页已复制！')">Clash Meta Releases <span class="copy-inline-tip">📋 复制</span></span>，下载 <code>arm64-v8a-release.apk</code>（不确定机型选 <code>universal-release.apk</code>）。`,
+              "<strong>② 微信传手机安装</strong>：发到微信「文件传输助手」在手机下载安装（如文件名末尾多了 <code>.1</code>，去文件管理删掉 <code>.1</code> 再点安装）。",
+              "<strong>③ 导入 feifeigo 订阅并启动（对照下方 6 图）</strong>：把专属订阅链接复制到手机 → 点「配置」→ 点「+」选 URL → 粘贴链接保存 → 选中配置 → 回首页点「点此启动」并选洛杉矶节点即可！"
             ],
             promptBox: {
-              label: "👇 懒人可选：也可以直接复制下方指令发给 WorkBuddy，让它自动把最新 APK 下到你电脑桌面",
+              label: "</> 懒人可选指令（让 WorkBuddy 自动把最新 APK 下到桌面）",
               content: "请根据我的网络环境，帮我去 https://github.com/MetaCubeX/ClashMetaForAndroid/releases 下载最新版的 arm64-v8a-release.apk 安装包保存到我的电脑桌面上，方便我通过微信传到安卓手机安装。"
             },
-            noteType: "tip",
-            note: "📱 温馨提示：① 同一套 feifeigo 按量付费订阅不限设备数，电脑和手机可共用；② 专属订阅链接发完「文件传输助手」复制到手机后建议顺手删除记录，保护个人流量隐私；③ 本方法仅适用于安卓 / 鸿蒙手机（苹果 iPhone 无法安装 APK）。",
             imageLayout: "grid",
             images: [
-              { key: "cmfa_01", caption: "图 1：打开 Clash Meta，点击「配置」" },
-              { key: "cmfa_02", caption: "图 2：点击右上角「+」新增配置" },
-              { key: "cmfa_03", caption: "图 3：点击「URL」右侧编辑图标" },
-              { key: "cmfa_04", caption: "图 4：把 feifeigo 专属链接粘贴进去，点确认并点右上角保存" },
-              { key: "cmfa_05", caption: "图 5：添加成功后，点选左侧圆圈选中该配置" },
-              { key: "cmfa_06", caption: "图 6：返回首页，点击「已停止 / 点此启动」即可联网" }
+              { key: "cmfa_01", caption: "图 1：点击「配置」" },
+              { key: "cmfa_02", caption: "图 2：点右上角「+」" },
+              { key: "cmfa_03", caption: "图 3：点 URL 编辑" },
+              { key: "cmfa_04", caption: "图 4：粘贴链接并保存" },
+              { key: "cmfa_05", caption: "图 5：点左侧圆圈选中" },
+              { key: "cmfa_06", caption: "图 6：回首页点此启动" }
             ]
           }
         ],
+        verifyText: "打开 ip.net.coffee/claude/ 能正常加载，显示美国地区「正常」且信任评分 > 80 分。",
+        troubleshoot: [
+          "检测网页直接打不开？回到 STEP 7 检查 Clash Verge 首页的「系统代理」是否已变蓝，且 STEP 6 的 feifeigo 卡片已选中。",
+          "显示地区不支持或提示在香港？回到 STEP 7 把节点手动切换为另一个「洛杉矶」节点后刷新重试。",
+          "评分低于 80 分？同样在 Clash Verge 节点列表里换一个其他编号的洛杉矶节点即可。"
+        ],
         checks: [
-          "已安装 Clash Verge 并成功导入且选中 feifeigo 订阅卡片",
-          "已开启「系统代理」（蓝色）并手动选择了「洛杉矶」美国节点",
-          "已通过 ip.net.coffee/claude/ 检测：地区显示美国正常且信任评分 > 80 分"
+          "已安装 Clash Verge 并选中 feifeigo 订阅卡片",
+          "已开启「系统代理」并手动选择「洛杉矶」美国节点",
+          "已通过 IP 检测：美国正常且评分 > 80 分"
         ]
       },
       {
         id: 5,
         phase: 2,
-        shortTitle: "购买并登录好 Gemini",
-        navTag: "含购买渠道 + 登录 7 步图",
-        title: "第五步：购买 Gemini 账号并完成 Google 2FA 登录",
-        summary: "先通过下方专属渠道购买 Gemini 账号（拿到邮箱、密码、辅助邮箱、2FA 密钥 4 项信息），再优先在 Chrome 无痕模式中照着下方 7 张图文步骤完成登录。",
+        shortTitle: "05 购买并登录 ChatGPT（GPT）账号",
+        navSub: "最新 GPT 购买渠道 + 登录验证",
+        title: "第五步：购买 ChatGPT（GPT）账号并完成网页登录测试",
+        summary: "我们现在已全面切换为 GPT + Codex 桌面端方案！请先通过下方专属渠道购买可用的 GPT 账号，并在浏览器中登录 ChatGPT 确认账号正常可用。",
         resources: [
           {
-            name: "🛒 1. Gemini 账号购买渠道（先买号）",
-            desc: CONFIG.geminiBuyUrl,
-            url: CONFIG.geminiBuyUrl,
-            btnText: "前往购买 Gemini 账号 →",
-            copyUrl: true,
+            name: "🛒 1. GPT 账号专属购买渠道（先买号）",
+            url: CONFIG.gptBuyUrl,
             highlight: true
           },
           {
-            name: "🔑 2. Google 登录入口",
-            desc: CONFIG.googleLoginUrl,
-            url: CONFIG.googleLoginUrl,
-            btnText: "打开 Google 登录 →",
-            copyUrl: true
-          },
-          {
-            name: "🔢 3. 在线 2FA 验证码工具",
-            desc: CONFIG.twoFaUrl,
-            url: CONFIG.twoFaUrl,
-            btnText: "打开 2fa.fun →",
-            copyUrl: true
-          },
-          {
-            name: "✨ 4. Gemini 网页端对话直达入口",
-            desc: CONFIG.geminiUrl,
-            url: CONFIG.geminiUrl,
-            btnText: "打开 Gemini →",
-            copyUrl: true
+            name: "💬 2. ChatGPT 网页端登录入口",
+            url: CONFIG.chatgptUrl
           }
-        ],
-        accountTable: [
-          { idx: 1, name: "谷歌邮箱（账号）", sample: "v.n******@gmail.com", desc: "登录第 1 步输入的 Google 账号" },
-          { idx: 2, name: "谷歌密码", sample: "1vh******Yj", desc: "登录第 2 步输入的密码（区分大小写）" },
-          { idx: 3, name: "辅助邮箱", sample: "s6c******@nmailbox.live", desc: "备用恢复邮箱，正常登录一般用不上" },
-          { idx: 4, name: "2FA 密钥（F2A 码）", sample: "zpkd******************sbie", desc: "关键凭证：用于生成 6 位动态验证码" }
         ],
         substeps: [
           {
-            code: "前置购买",
-            title: "通过专属渠道购买 Gemini 账号（推荐选第一个！）",
+            code: "5.1",
+            title: "打开专属渠道购买 GPT / Codex 可用账号",
             items: [
-              `点击复制 Gemini 账号购买网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.geminiBuyUrl}', 'Gemini 购买渠道网址已复制！')">${CONFIG.geminiBuyUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
-              "进入「谷歌」商品分类后，<strong>强烈推荐购买第一个：「Gemini正规充值pro1个月成品账号（本店唯一 100%可用 Gemini4）」</strong>（官方充值、质保 25 天、自动发货，且能稳定配合后续的谷歌反重力使用）。",
-              "购买完成后，妥善保存发货给你的 <strong>4 项账号信息</strong>（谷歌邮箱、谷歌密码、辅助邮箱、2FA 密钥），对照上方表格进行下面 7 步登录。"
-            ],
-            noteType: "warn",
-            note: "⚠️ 选购避坑：请认准第一个商品！不要贪便宜买第二个（商品页标注“基本不可使用反重力”）或第三个（标注“风险未知、掉了无售后”）；如手头已有稳定可用的 Gemini Pro 账号可直接跳过本前置步骤。",
-            images: [
-              { key: "gem_buy", caption: "图 0：推荐购买第一个「Gemini正规充值pro1个月成品账号」（点击可放大）" }
-            ]
-          },
-          {
-            code: "第 1 步",
-            title: "输入谷歌邮箱",
-            items: [
-              "确认第四步的网络环境已开启（洛杉矶节点），建议打开 Chrome 浏览器的<strong>无痕模式（隐身窗口）</strong>以避免账号冲突。",
-              `点击复制登录网址粘贴到无痕窗口打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.googleLoginUrl}', 'Google 登录网址已复制！')">${CONFIG.googleLoginUrl} <span class="copy-inline-tip">📋 点击复制</span></span>，填入第 1 项 <strong>谷歌邮箱</strong>，点击右下角 <span class='kbd-tag'>下一步</span>。`
-            ],
-            images: [
-              { key: "gem_01", caption: "图 1：在无痕窗口输入谷歌邮箱并点击「下一步」（点击可放大）" }
-            ]
-          },
-          {
-            code: "第 2 步",
-            title: "输入谷歌密码",
-            items: [
-              "输入你收到的第 2 项 <strong>谷歌密码</strong>（区分大小写，注意不要多复制前后空格，可勾选「显示密码」核对无误），点击 <span class='kbd-tag'>下一步</span>。"
-            ],
-            images: [
-              { key: "gem_02", caption: "图 2：输入谷歌密码并点击「下一步」（点击可放大）" }
-            ]
-          },
-          {
-            code: "第 3 步",
-            title: "切换两步验证方式",
-            items: [
-              "密码通过后，系统可能会默认提示「请查看您的手机」。此时<strong>无需理会</strong>，直接点击页面右下角的 <span class='kbd-tag'>试试其他方式</span>。"
-            ],
-            images: [
-              { key: "gem_03", caption: "图 3：无视手机提示，直接点击右下角「试试其他方式」（点击可放大）" }
-            ]
-          },
-          {
-            code: "第 4 步",
-            title: "选择 Google 身份验证器",
-            items: [
-              "在登录方式列表中，点击选择 <span class='kbd-tag'>从 Google 身份验证器应用获取验证码</span>。"
-            ],
-            images: [
-              { key: "gem_04", caption: "图 4：选择「从 Google 身份验证器应用获取验证码」（点击可放大）" }
-            ]
-          },
-          {
-            code: "第 5 步",
-            title: "在在线 2FA 工具中填入密钥",
-            items: [
-              `新建标签页，点击复制在线 2FA 网址打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.twoFaUrl}', '2fa.fun 网址已复制！')">${CONFIG.twoFaUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
-              "① 将你收到的第 4 项 <strong>2FA 密钥（F2A 码）</strong>粘贴到上方输入框中；",
-              "② 点击蓝色的 <span class='kbd-tag'>获取验证码</span> 按钮。"
-            ],
-            images: [
-              { key: "gem_05", caption: "图 5：在 2fa.fun 粘贴第 4 项 2FA 密钥并点击「获取验证码」（点击可放大）" }
-            ]
-          },
-          {
-            code: "第 6 步",
-            title: "复制 6 位动态验证码",
-            items: [
-              "下方会生成一串 6 位数字验证码，点击旁边的 <span class='kbd-tag'>复制</span> 按钮。"
-            ],
-            noteType: "warn",
-            note: "⏱️ 倒计时提醒：验证码每 30 秒刷新一次，如果右侧倒计时只剩 3~5 秒，建议等它刷新出新数字后再复制，避免提交时超时失效。",
-            images: [
-              { key: "gem_06", caption: "图 6：点击「复制」获取 6 位动态验证码（点击可放大）" }
-            ]
-          },
-          {
-            code: "第 7 步",
-            title: "粘贴验证码完成登录，并进入 Gemini 测试",
-            items: [
-              "切回刚才的 Google 两步验证标签页：",
-              "① 将复制好的 6 位数字粘贴到「输入验证码」框内；",
-              "② 个人常用设备可勾选「在此设备上不再询问」；",
-              "③ 点击 <span class='kbd-tag'>下一步</span>，即可登录成功！",
-              `登录成功后，点击复制 Gemini 对话直达网址打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.geminiUrl}', 'Gemini 官网网址已复制！')">${CONFIG.geminiUrl} <span class="copy-inline-tip">📋 点击复制</span></span>，随便发一句“你好”测试，确认能正常回复。`
+              `点击复制购买网址并在浏览器打开：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.gptBuyUrl}', 'GPT 购买渠道网址已复制！')">${CONFIG.gptBuyUrl} <span class="copy-inline-tip">📋 复制</span></span>`,
+              "进入店铺后，选择支持 <strong>ChatGPT Plus / Codex 使用的成品号或对应充值套餐</strong>（如不确定选哪款，下单前可直接问店铺客服或在群里确认）。",
+              "下单完成后，把发货给你的 <strong>账号邮箱、密码</strong>（以及若包含的邮箱接码/辅助登录方式）妥善复制到记事本保存。"
             ],
             noteType: "tip",
-            note: "🛡️ 常见问题排查：① 提示验证码无效？检查 2FA 密钥前后是否多出空格或换行，以及是否临近 30 秒倒计时归零；② 如果发消息无回复、报错误码 1060 或提示「Gemini isn't currently supported in your country」，说明节点漂移到不支持地区或 IP 评分偏低，回 Clash Verge 换一个信任评分 > 80 的「洛杉矶」节点后，再打开 https://gemini.google.com/app 即可；③ 请妥善保管密码与 2FA 密钥，切勿转发泄露。",
-            images: [
-              { key: "gem_07", caption: "图 7：粘贴 6 位验证码并点击「下一步」完成登录（点击可放大）" }
+            note: "💡 如果你手头已经有稳定可用、且开通了 Plus / Pro 订阅的 ChatGPT 账号，可以直接跳过 5.1，直接做 5.2 登录测试！"
+          },
+          {
+            code: "5.2",
+            title: "确认美国节点在线，打开 ChatGPT 网页登录",
+            items: [
+              "先确认第 4 步配置的 Clash Verge 已开启系统代理，且节点为 <strong>洛杉矶（美国）</strong>（不要选香港节点）。",
+              `打开 Chrome 浏览器访问 <span class="copy-inline" onclick="copyEl(this, '${CONFIG.chatgptUrl}', 'ChatGPT 网址已复制！')">${CONFIG.chatgptUrl} <span class="copy-inline-tip">📋 复制</span></span>，点击右上角 <span class='kbd-tag'>Log in / 登录</span>。`,
+              "按购买发货的账号邮箱与密码完成登录（若提示输入邮箱验证码，按店铺发货指引查收验证码填入即可）。"
+            ]
+          },
+          {
+            code: "5.3",
+            title: "发送一句话测试账号状态与订阅等级",
+            items: [
+              "进入 ChatGPT 对话页面后，确认左上角或左下角已显示对应的 <strong>Plus / Pro 订阅标识</strong>。",
+              "在输入框发送一句「你好，请用一句话自我介绍」，确认能正常秒回，即说明 GPT 账号与网络环境完全畅通！"
             ]
           }
         ],
+        verifyText: "在 Chrome 浏览器中已成功登录 chatgpt.com，看到订阅状态正常，且发送消息能够流畅回复。",
+        troubleshoot: [
+          "打开 chatgpt.com 提示“Access denied / 不支持您所在的国家或地区”？回到 <span class='jump-link' onclick='goToStep(4)'>第 4 步 STEP 7</span>，确认节点不是香港，切换为「洛杉矶」节点后用 Chrome 无痕模式重试。",
+          "登录一直转圈或人机验证过不去？换一个延迟更低、信任分更高的洛杉矶节点，或清理浏览器缓存后重试。",
+          "提示密码错误或收不到邮箱验证码？核对大小写与前后是否多复制了空格，若仍无法登录第一时间凭订单号联系店铺售后处理。"
+        ],
         checks: [
-          "已购买/准备好 Gemini 账号的 4 项登录凭证",
-          "已使用「邮箱 + 密码 + 2FA 动态验证码」成功登录 Google 账号",
-          "已打开 Gemini 网页端并测试正常对话回复"
+          "已通过专属渠道拿到可用的 ChatGPT（GPT）账号",
+          "已在浏览器成功登录 chatgpt.com 并测试对话正常"
         ]
       },
       {
         id: 6,
         phase: 2,
-        shortTitle: "下载并登录「谷歌反重力」",
-        navTag: "安装 + 汉化 + B站上手视频",
-        title: "第六步：下载并登录谷歌反重力（Google Antigravity）",
-        summary: "先复制下方提示词让 WorkBuddy 按你的电脑系统自动下载安装谷歌反重力，再在 Clash Verge 开启「虚拟网卡模式（TUN）」即可顺利登录；登录完成后可选中文汉化，并跟着 B 站保姆级视频快速上手！",
-        promptBox: {
-          label: "👇 第一步下载安装：点击下方文本即可一键复制，直接发给 WorkBuddy",
-          content: "根据我的电脑情况 帮我下载最新的谷歌反重力：https://antigravity.google/"
-        },
+        shortTitle: "06 下载并登录 Codex 桌面端",
+        navSub: "安装 Codex App + 开启虚拟网卡 2 图",
+        title: "第六步：下载安装并登录 Codex 桌面端（Codex App）",
+        summary: "Codex 桌面端是我们现在做 AI PPT 的主力核心软件！下载安装后，务必开启 Clash Verge 的「虚拟网卡模式（TUN）」再登录你的 GPT 账号。",
         resources: [
           {
-            name: "🚀 Google Antigravity（反重力）官网",
-            desc: CONFIG.antigravityUrl,
-            url: CONFIG.antigravityUrl,
-            btnText: "打开反重力官网 →",
-            copyUrl: true,
+            name: "🚀 OpenAI Codex 官方下载入口（Codex 桌面端）",
+            url: CONFIG.codexUrl,
             highlight: true
-          },
-          {
-            name: "🎬 B站视频：谷歌反重力零基础保姆级教程（快速上手 Gemini 4 Neon）",
-            desc: CONFIG.antigravityVideoUrl,
-            url: CONFIG.antigravityVideoUrl,
-            btnText: "前往 B 站观看 →",
-            copyUrl: true,
-            highlight: true
-          },
-          {
-            name: "🈶 反重力中文汉化项目 GitHub（可选）",
-            desc: CONFIG.antigravityZhUrl,
-            url: CONFIG.antigravityZhUrl,
-            btnText: "打开汉化项目 →",
-            copyUrl: true
           }
         ],
         substeps: [
           {
-            code: "STEP 1",
-            title: "让 WorkBuddy 按你的电脑系统自动下载并安装反重力",
+            code: "6.1",
+            title: "下载并安装 Codex 桌面端（支持 Windows / macOS）",
             items: [
-              "点击上方黑色指令框里的「一键复制指令」，直接粘贴发给 <strong>WorkBuddy</strong>。",
-              "WorkBuddy 会自动识别你的电脑系统（Mac Apple Silicon / Intel 或 Windows x64），下载并安装最新版的 Google Antigravity（谷歌反重力）。"
-            ]
-          },
-          {
-            code: "STEP 2",
-            title: "在 Clash Verge 切换到「虚拟网卡模式」",
-            items: [
-              "安装完成后、准备打开谷歌反重力登录前，先切回 <strong>Clash Verge</strong> 左侧菜单的 <span class='kbd-tag'>首页</span>。",
-              "在下方“网络设置”卡片中，点击右侧的 <span class='kbd-tag'>虚拟网卡模式</span> 标签（此时节点保持为洛杉矶节点）。"
-            ],
-            images: [
-              { key: "ag_01", caption: "图 1：在 Clash Verge 首页「网络设置」中点击「虚拟网卡模式」（点击可放大）" }
-            ]
-          },
-          {
-            code: "STEP 3",
-            title: "安装并开启虚拟网卡开关，随后打开反重力登录",
-            items: [
-              "第一次使用虚拟网卡模式时，软件会弹出提示需要下载/安装虚拟网卡组件，按弹窗引导完成安装（如弹出电脑密码授权框输入开机密码即可）。",
-              "安装完成后，把下方 <span class='kbd-tag'>虚拟网卡模式</span> 右侧的开关拨成<strong>蓝色开启状态</strong>（出现“TUN 模式已启用”提示）。",
-              "此时打开刚刚装好的 <strong>Google Antigravity（谷歌反重力）</strong>，使用第 5 步准备好的 Google 账号即可顺利登录使用！"
-            ],
-            noteType: "warn",
-            note: "⚠️ 登录关键：如果不开启 Clash Verge 的「虚拟网卡模式（TUN）」，桌面端应用可能无法顺利连上 Google 登录服务器；务必先看到虚拟网卡开关变蓝开启后再登录反重力！",
-            images: [
-              { key: "ag_02", caption: "图 2：首次按提示下载完虚拟网卡后，将下方「虚拟网卡模式」开关拨为蓝色开启（点击可放大）" }
-            ]
-          },
-          {
-            code: "STEP 4（可选）",
-            title: "将反重力界面汉化为中文（按需操作）",
-            items: [
-              "下载并登录好谷歌反重力后，如果你想把软件界面汉化成中文，点击复制下方指令，直接发给 <strong>WorkBuddy 或其他 Agent</strong> 让它自动执行汉化即可。"
+              `打开官网 <span class="copy-inline" onclick="copyEl(this, '${CONFIG.codexUrl}', 'Codex 官网网址已复制！')">${CONFIG.codexUrl} <span class="copy-inline-tip">📋 复制</span></span>，下载适配你电脑系统的 <strong>Codex 桌面端（Codex App）</strong> 安装包并完成安装。`,
+              "懒人可选：也可以直接把下方指令发给第二步装好的 <strong>WorkBuddy</strong>，让它根据你的电脑系统帮你打开下载页或协助安装检查。"
             ],
             promptBox: {
-              label: "👇 可选汉化指令：点击下方文本一键复制，发给 WorkBuddy 或其他 Agent 执行",
-              content: "帮我根据GitHub上https://github.com/Ace2025001/antigravity-desktop-zhcn这个中文汉化项目，把反重力的界面汉化"
-            },
-            noteType: "tip",
-            note: "💡 本步为可选项：如果习惯原版英文界面可直接跳过，不影响后续操作；需要中文界面时随时复制上方指令让 WorkBuddy / Agent 帮你自动搞定。"
+              label: "</> 可选辅助指令（发给 WorkBuddy 协助检查与下载 Codex 桌面端）",
+              content: "请检查我的电脑操作系统（Windows 还是 macOS 及芯片架构），引导我前往 https://openai.com/codex/ 下载对应版本的 Codex 桌面端安装包，安装完成后帮我确认是否能正常打开。"
+            }
           },
           {
-            code: "STEP 5",
-            title: "观看保姆级视频教程，快速上手 Gemini 4 Neon",
+            code: "6.2",
+            title: "关键必做：在 Clash Verge 切换到「虚拟网卡模式（TUN）」",
             items: [
-              "装好并登录谷歌反重力后，推荐观看下方 B 站零基础保姆级视频教程，快速熟悉软件界面与 <strong>Gemini 4 Neon</strong> 的实操玩法：",
-              `《谷歌反重力零基础保姆级教程，带你快速上手 gemini4neon》：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.antigravityVideoUrl}', 'B 站视频教程链接已复制！')">${CONFIG.antigravityVideoUrl} <span class="copy-inline-tip">📋 点击复制</span></span>`,
-              `也可以直接点这里打开观看：<a class="btn btn-primary" style="padding:5px 12px; font-size:12.5px; margin-left:4px" href="${CONFIG.antigravityVideoUrl}" target="_blank" rel="noopener noreferrer">🎬 前往 B 站观看视频教程 ↗</a>`
+              "<strong>先不要急着点登录 Codex！</strong> 桌面客户端软件默认不走浏览器系统代理，必须开启虚拟网卡模式（TUN）接管全局流量，否则登录会一直转圈或报错。",
+              "打开 <strong>Clash Verge</strong> → 点击左侧 <span class='kbd-tag'>首页</span> → 在下方“网络设置”中，<strong>关闭「系统代理」</strong>，再点击 <span class='kbd-tag'>虚拟网卡模式</span> 右侧的齿轮/设置入口（对照下图 1）。"
+            ],
+            images: [
+              { key: "ag_01", caption: "图 1：在 Clash Verge 首页先关闭「系统代理」，准备开启「虚拟网卡模式」" }
+            ]
+          },
+          {
+            code: "6.3",
+            title: "安装服务模式并点亮虚拟网卡开关，随后登录 Codex",
+            items: [
+              "如首次开启提示安装服务模式（Service Mode），点确认安装并输入电脑开机密码授权；随后把 <span class='kbd-tag'>虚拟网卡模式</span> 开关拨开变成<strong>蓝色开启状态</strong>（对照下图 2），并确认节点仍为<strong>洛杉矶（美国）</strong>。",
+              "打开安装好的 <strong>Codex 桌面端</strong>，点击 <strong>Sign in with ChatGPT</strong>，浏览器会自动弹出授权页，使用第 5 步已登录好的 GPT 账号点击同意授权，即可自动跳回 Codex 完成登录！"
+            ],
+            noteType: "warn",
+            note: "⚠️ 日常使用习惯：以后只要打开 Codex 桌面端做 PPT，就保持 Clash Verge 的「虚拟网卡模式」开启 + 美国洛杉矶节点；不使用时可随时关闭。",
+            images: [
+              { key: "ag_02", caption: "图 2：确认「虚拟网卡模式」变为蓝色开启状态后，再打开 Codex 桌面端登录" }
             ]
           }
         ],
+        verifyText: "Codex 桌面端已成功用 GPT 账号登录，新建一个测试对话发一句“你好”能正常收到模型回复。",
+        troubleshoot: [
+          "点登录一直转圈 / 提示连接超时或地区受限？99% 是没开虚拟网卡或节点掉回了香港！回到上方 <strong>6.2 ~ 6.3</strong> 检查 Clash Verge 虚拟网卡是否已变蓝，以及节点是否为「洛杉矶」。",
+          "网页点完授权后没有自动跳回 Codex？检查浏览器顶部是否拦截了“打开 Codex 应用”弹窗，点击「始终允许打开」。",
+          "还是登录报错？先截图问豆包/ChatGPT，或打开 UU 远程在群里 @我叫易燃 协助排查。"
+        ],
         checks: [
-          "已通过 WorkBuddy（或官网）完成 Google Antigravity 电脑端下载安装",
-          "已在 Clash Verge 中下载并开启「虚拟网卡模式」（蓝色开启）",
-          "已成功打开并登录 Google Antigravity（谷歌反重力）"
+          "已安装好 Codex 桌面端（Codex App）",
+          "已开启 Clash Verge「虚拟网卡模式（TUN）」并选好美国节点",
+          "已用 GPT 账号成功登录 Codex 桌面端且测试对话正常"
         ]
       },
       {
         id: 7,
         phase: 2,
-        shortTitle: "PPT 资料包导入 Gemini",
-        navTag: "易燃哥直播教学 + 创赛实操",
-        title: "第七步：将 PPT 制作资料包导入 Gemini（易燃哥直播教学）",
-        summary: "后续周一晚上或周二晚上，带教老师【易燃哥】会开直播手把手带大家将 PPT 制作资料包导入 Gemini，并现场演示「创赛 PPT」完整制作流程实操！",
+        shortTitle: "07 领 v4 环境包 & 1000 份视觉案例库",
+        navSub: "进入【下篇】做出第一份商单 PPT",
+        title: "第七步：进入【下篇】领 v4 环境包 + 下载 1000 份视觉案例库",
+        summary: "恭喜！电脑基础环境与 Codex 桌面端已全部打通！接下来直接进入【下篇】完成系统设置、领取 v4 环境包，并跟着《护理职规赛 17 页拆解》做出你的第一份商单级 PPT！",
+        resources: [
+          {
+            name: "📘 1. 【下篇】Win 设置 → 领 v4 环境包 → 做出第一份商单 PPT（含护理职规赛 17 页拆解）",
+            url: CONFIG.part2GuideUrl,
+            codeLabel: "访问口令",
+            codeValue: CONFIG.part2GuideCode,
+            highlight: true
+          },
+          {
+            name: "🎨 2. 1000 份视觉案例库（5.8G 百度网盘）",
+            url: CONFIG.caseLibUrl,
+            codeLabel: "提取码",
+            codeValue: CONFIG.caseLibCode
+          }
+        ],
         guides: [
-          "先务必确保前面的第 1 ~ 6 步全部准备就绪（特别是网络环境、Gemini 登录、微信流与谷歌反重力），方便直播时直接同步实操。",
-          "留意群内直播通知：后续 <strong>周一晚上或周二晚上</strong>，【易燃哥】会开直播统一教学如何将专属 PPT 制作资料包导入 Gemini。",
-          "本次直播还将同步带来 <strong>「创赛 PPT」完整制作流程实操演示</strong>，建议提前打开电脑与工具跟着直播一步步操作！",
-          "导入完成后做一次测试，确认 Gemini 能正确调用资料包里的框架与排版规范。"
+          `点击打开上方 <strong>【下篇】实战教程</strong>，输入访问口令 <span class="copy-inline" onclick="copyEl(this, '${CONFIG.part2GuideCode}', '口令 yr2026 已复制！')">yr2026 <span class="copy-inline-tip">📋 复制口令</span></span> 进入阅读。`,
+          "严格按【下篇】顺序完成：<strong>Win / 系统环境设置 → 领取并导入 v4 环境包 → 跟着护理职规赛 17 页全流程拆解做出第一份商单 PPT</strong>。",
+          `同时把 <strong>1000 份视觉案例库（5.8G）</strong> 保存到自己网盘（提取码：<span class="copy-inline" onclick="copyEl(this, '${CONFIG.caseLibCode}', '提取码 vpsw 已复制！')">vpsw <span class="copy-inline-tip">📋 复制提取码</span></span>），日常做单找参考风格直接翻案例库！`
         ],
         callout: {
           type: "warning",
-          text: "📢 直播预告：后续【周一晚上或周二晚上】易燃哥将开播教学「资料包导入 Gemini」+「创赛 PPT 制作流程实操」，请大家提前把前 6 步电脑环境全部配好，别错过直播！"
+          text: "⚠️ 接单牢记：先定价格、先出白底稿锁字、警惕任何「先交钱后派单」的群！<br/>💡 报错先截图问 AI，卡住随时在群里 <strong>@我叫易燃</strong>，每晚集中回复。"
         },
+        verifyText: "已成功用口令 yr2026 打开【下篇】并领好 v4 环境包，同时已将 1000 份视觉案例库转存至自己的百度网盘。",
+        troubleshoot: [
+          "输入口令打不开？直接点上方黄色「复制口令」按钮粘贴 <code>yr2026</code>，注意不要多带空格。",
+          "网盘链接打不开或提示提取码错误？复制完整链接在浏览器打开，输入小写 <code>vpsw</code>。",
+          "配置 v4 环境包时终端报错？直接把完整报错界面截图发给豆包/Codex 问怎么修，解决不了就在群里 @我叫易燃。"
+        ],
         checks: [
-          "已确认前 6 步电脑环境准备完毕，等待/已参加易燃哥直播教学",
-          "已将 PPT 制作资料包成功导入 Gemini，并熟悉创赛 PPT 实操流程"
+          "已用口令 yr2026 打开【下篇】并完成 v4 环境包领取与配置",
+          "已转存 1000 份视觉案例库（5.8G，提取码 vpsw）",
+          "已跟着下篇开始实操第一份商单 PPT（护理职规赛 17 页拆解）"
         ]
       },
       {
         id: 8,
         phase: 3,
-        shortTitle: "加入并扩充 10+ 个 PPT 接单群",
-        navTag: "家铭拉群 + 群内买群",
+        shortTitle: "08 加入并扩充 10+ 个 PPT 接单群",
+        navSub: "家铭拉种子群 + 1~2元买群裂变",
         title: "第八步：先让家铭拉 2~3 个优质接单群，再买群扩充到 10+ 个",
         summary: "接单量取决于渠道覆盖面！先由助理【家铭】拉你进入 2~3 个优质种子接单群，再通过在群里发「买群信息」（1~2 元/个）低成本滚雪球，快速加入更多接单群、扩大接单渠道。",
         guides: [
@@ -2040,18 +2150,15 @@
             code: "8.2",
             title: "在接单群里发送「买群信息」（一般 1~2 元/个）",
             items: [
-              "在已经加入的这 2~3 个优质接单群里，发送简短清晰的买群信息，市场行情一般为 <strong>1 块钱 ~ 2 块钱一个群</strong>（例如下方截图中的 <span class=\"kbd-tag\">买群 2r 一个，卖的私</span>）。",
+              "在已经加入的这 2~3 个优质接单群里，发送简短清晰的买群信息，市场行情一般为 <strong>1 块钱 ~ 2 块钱一个群</strong>（如下方截图中的 <span class='kbd-tag'>买群 2r 一个，卖的私</span>）。",
               "发完后耐心等待即可，不要短时间内连续刷屏，也注意避开明令禁止发广告的严管群。"
             ],
             promptBox: {
-              label: "💬 群内买群参考话术（点击可直接复制发送）",
+              label: "</> 群内买群参考话术（点击右上角一键复制）",
               content: "买PPT接单群，1~2r一个，活跃度高的来，卖的直接加我好友～"
             },
             images: [
-              {
-                key: "grp_01",
-                caption: "实操示例 1：在已加入的各个 PPT 接单群里发送买群信息（1~2 元一个）"
-              }
+              { key: "grp_01", caption: "实操示例 1：在已加入的各个 PPT 接单群里发送买群信息（1~2 元一个）" }
             ]
           },
           {
@@ -2060,74 +2167,79 @@
             items: [
               "发出买群信息后，很快就会在微信「新的朋友」里收到很多群友主动发来的好友申请（如下图示例，均来自各大 PPT 派单/接单群）。",
               "通过验证后，可先让对方<strong>截一下群名称、人数和近期派单记录</strong>，确认不是死群或你已加过的重复群，再付款 1~2 元让对方拉你进群。",
-              "进入新群后继续重复「发买群信息 → 买新群」的滚雪球流程，就能快速把自己的 PPT 接单群扩充到 10 个甚至 20~30 个以上，接单渠道自然越铺越广！"
+              "进入新群后继续重复「发买群信息 → 买新群」的滚雪球流程，很快就能把自己的 PPT 接单群扩充到 10 个甚至 20~30 个以上！"
             ],
             noteType: "tip",
-            note: "💡 买群防踩坑小技巧：① 付款前先核对群名截图，防止买到重复的群；② 优先挑选近期每天都有人发单的活跃群；③ 每买进一个新群就在下方计数器点一次 + 号记录进度。",
+            note: "💡 买群防踩坑小技巧：① 付款前先核对群名截图，防止买到重复群；② 优先挑近期每天都有人发单的活跃群；③ 警惕任何「先交押金/会员费再派单」的骗子群！",
             images: [
-              {
-                key: "grp_02",
-                caption: "实操示例 2：发出买群信息后，会有很多群友主动添加好友卖群，筛选活跃群拉入即可快速扩充渠道"
-              }
+              { key: "grp_02", caption: "实操示例 2：发出买群信息后，会有很多群友主动添加好友卖群，筛选活跃群拉入即可快速扩充渠道" }
             ]
           }
         ],
         hasGroupCounter: true,
-        callout: {
-          type: "warning",
-          text: `提醒：先找助理【${CONFIG.assistantName}】拉 2~3 个优质种子群起步，再在群里发 1~2 元买群信息滚雪球扩充！建议把所有 PPT 接单群置顶或定期巡检，防止漏掉好单。`
-        },
+        verifyText: "微信里已拥有至少 10 个活跃 PPT 接单群（建议持续滚雪球扩充到 20~30 个），并在下方计数器记录达标。",
+        troubleshoot: [
+          "发完买群消息半天没人加？换一个下午或晚上群活跃时段再发一次，或把单价写明确（如 2r 一个）。",
+          "担心买到骗子群？记住铁律：只买 1~2 元拉进正常派单群的渠道，凡是进群后要交“入群押金/培训费/办卡”才能接单的一律直接退群！"
+        ],
         checks: [
-          `已让助理【${CONFIG.assistantName}】拉入 2~3 个优质种子 PPT 接单群`,
-          "已在群内发送买群信息（1~2 元/个），并通过买群扩充到至少 10 个 PPT 接单群",
-          "已整理好接单群提醒方式，确保能及时看到新商单"
+          "已让助理【家铭】拉入 2~3 个优质种子 PPT 接单群",
+          "已在群内发买群信息（1~2 元/个）并扩充到至少 10 个接单群",
+          "已整理好接单群提醒/置顶方式，确保及时看到新商单"
         ]
       },
       {
         id: 9,
         phase: 3,
-        shortTitle: "清晰 AI PPT 制作流程",
-        navTag: "交付小群对接",
-        title: "第九步：清晰掌握一单 AI PPT 的制作流程",
-        summary: "在交付小群内与老师对齐，把从拿到需求到输出成品的完整 AI PPT 制作步骤彻底跑通。",
+        shortTitle: "09 清晰 AI PPT 制作流程",
+        navSub: "交付小群对接跑通全流程",
+        title: "第九步：清晰掌握一单 AI PPT 的完整制作流程",
+        summary: "结合【下篇】实战案例与交付小群带教，把从收到客户需求到输出成品的完整 AI PPT 制作链路彻底跑通。",
         guides: [
-          `前往【${CONFIG.deliveryGroupName}】主动对接老师，学习标准的一单 AI PPT 完整制作流程。`,
-          "重点理清：如何用微信流一键收集客户需求 → 如何结合 Gemini 与资料包生成大纲与页面 → 如何精修美化与交付修改。",
-          "建议结合一套练习需求亲自跑通一遍全流程，遇到卡点直接在交付小群提问。"
+          `前往【${CONFIG.deliveryGroupName}】主动对接老师，确认标准的一单 AI PPT 完整制作流程。`,
+          "重点理清：如何用 <strong>微信流</strong> 一键收集客户需求 → 如何结合 <strong>Codex 桌面端 + v4 环境包</strong> 先出白底稿锁字 → 再参考 1000 份视觉案例库完成视觉美化与交付修改。",
+          "强烈建议先用【下篇】里的护理职规赛或一套练习需求完整跑通一遍，遇到卡点直接截图问 AI 或在交付小群 @易燃。"
         ],
-        callout: {
-          type: "info",
-          text: `对接入口：本步骤请在【${CONFIG.deliveryGroupName}】中直接对接沟通，确保每个制作环节都清晰明了。`
-        },
+        verifyText: "能够独立走通「微信流收需求 → Codex 生成大纲与白底稿锁字 → 视觉精修 → 导出交付」完整闭环。",
+        troubleshoot: [
+          "还不清楚怎么用 Codex 跑出第一份 PPT？回到 <span class='jump-link' onclick='goToStep(7)'>第 7 步：进入【下篇】</span> 跟着护理职规赛 17 页拆解逐行跟练一遍。",
+          "做单中途某页排版不理想？先从第 7 步的 1000 份视觉案例库里挑一张参考版式发给 Codex 照着改。"
+        ],
         checks: [
           `已在${CONFIG.deliveryGroupName}完成 AI PPT 制作流程对接`,
-          "已清晰掌握一单 AI PPT 从需求到交付的完整制作步骤"
+          "已独立跑通一单从需求收集、白底稿锁字到视觉精修的完整步骤"
         ]
       },
       {
         id: 10,
         phase: 3,
-        shortTitle: "清楚 PPT 商单接单过程",
-        navTag: "交付小群对接",
-        title: "第十步：清楚每个 PPT 商单的接单过程",
-        summary: "在交付小群对接并吃透每个 PPT 商单从看单、沟通、确认到结款的全流程规范。",
+        shortTitle: "10 清楚 PPT 商单接单过程",
+        navSub: "看单、报价、锁字与结款",
+        title: "第十步：清楚每个 PPT 商单的标准接单过程",
+        summary: "在交付小群吃透每个 PPT 商单从看单、报价、定金、出白底稿锁字到交付结款的全流程规范，安全稳妥赚到第一桶金！",
         guides: [
-          `在【${CONFIG.deliveryGroupName}】中对接学习每个 PPT 商单的标准接单过程。`,
-          "重点明确：群内如何快速筛选和响应商单、怎么与客户沟通需求/页数/交期/报价、如何确认定金与交付回款。",
-          "全部清楚后，点击右上角「📋 生成群汇报」，把你的完成状态复制到群里，正式开始接单！"
+          `在【${CONFIG.deliveryGroupName}】中对接学习每个 PPT 商单的标准接单流程与避坑规范。`,
+          "牢记接单三大铁律：<strong>① 先定价格与页数交期</strong> → <strong>② 先出白底稿锁字（文字定稿后再做视觉，防无限返工）</strong> → <strong>③ 警惕任何「先交钱后派单」的群</strong>。",
+          "全部清楚后，点击右上角「📋 生成群汇报」，把你的完成状态复制到交付小群里，正式开启实战接单！"
         ],
         callout: {
           type: "info",
-          text: `🚀 恭喜你来到最后一步！在【${CONFIG.deliveryGroupName}】理清商单接单全流程后，你就完全具备实操接单条件了！`
+          text: "🚀 恭喜你走完入营手册全部 10 步！在交付小群理清商单接单全流程后，你就完全具备独立实操接单的能力了，祝你早日爆单！"
         },
+        verifyText: "已清楚接单响应、需求沟通、先定价格、先出白底稿锁字与交付结款全过程，并已点击右上角「生成群汇报」发群报备。",
+        troubleshoot: [
+          "第一次遇到客户不知道怎么报价？千万别凭感觉乱报，直接把客户需求截屏发到交付小群问老师参考价！",
+          "客户不肯先确认文字大纲就催着看美化效果？礼貌告知“先确认白底稿文字能帮您省去后面大改的时间”，坚持锁字再美化。"
+        ],
         checks: [
           `已在${CONFIG.deliveryGroupName}完成 PPT 商单接单过程对接`,
-          "已清楚接单响应、需求沟通、报价确认与交付结款全过程"
+          "已牢记「先定价格、先出白底稿锁字、警惕先交钱后派单」接单红线",
+          "已生成群汇报发到交付小群，正式开始接单！"
         ]
       }
     ];
 
-    const STORAGE_KEY = "ai_ppt_onboarding_state_v6";
+    const STORAGE_KEY = "ai_ppt_manual_v2_codex";
 
     function loadState() {
       try {
@@ -2139,8 +2251,7 @@
         doneSteps: {},
         subDone: {},
         checks: {},
-        groupCount: 0,
-        studentName: ""
+        groupCount: 0
       };
     }
 
@@ -2160,41 +2271,12 @@
       window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function openLightbox(src) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightbox").classList.add("open");
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
     function copyText(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(successMsg || "已复制到剪贴板");
-        }).catch(() => fallbackCopy(text, successMsg));
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg || "已复制到剪贴板！")).catch(() => fallbackCopy(text, successMsg));
       } else {
         fallbackCopy(text, successMsg);
       }
-    }
-
-    function copyEl(el, text, successMsg) {
-      copyText(text, successMsg || "已复制到剪贴板！");
-      if (!el) return;
-      el.classList.add("copied");
-      const badge = el.querySelector(".copy-badge, .copy-inline-tip, .prompt-copy-tag");
-      let prevText = "";
-      if (badge) {
-        if (!badge.dataset.origText) badge.dataset.origText = badge.textContent;
-        prevText = badge.dataset.origText;
-        badge.textContent = "✓ 已复制";
-      }
-      clearTimeout(el.__copyTimer);
-      el.__copyTimer = setTimeout(() => {
-        el.classList.remove("copied");
-        if (badge && prevText) badge.textContent = prevText;
-      }, 1600);
     }
 
     function fallbackCopy(text, successMsg) {
@@ -2206,67 +2288,171 @@
       ta.select();
       try {
         document.execCommand("copy");
-        showToast(successMsg || "已复制到剪贴板");
+        showToast(successMsg || "已复制到剪贴板！");
       } catch (e) {
         showToast("复制失败，请手动选中复制");
       }
       document.body.removeChild(ta);
     }
 
-    function renderSidebar() {
-      const navs = {
-        1: document.getElementById("phase1Nav"),
-        2: document.getElementById("phase2Nav"),
-        3: document.getElementById("phase3Nav")
-      };
-      Object.values(navs).forEach((el) => (el.innerHTML = ""));
-
-      const doneByPhase = { 1: 0, 2: 0, 3: 0 };
-      const totalByPhase = { 1: 0, 2: 0, 3: 0 };
-
-      STEPS.forEach((step) => {
-        const isDone = !!state.doneSteps[step.id];
-        totalByPhase[step.phase]++;
-        if (isDone) doneByPhase[step.phase]++;
-
-        const li = document.createElement("li");
-        li.className = "step-nav-item" + (state.currentStep === step.id ? " active" : "") + (isDone ? " done" : "");
-        li.onclick = () => {
-          state.currentStep = step.id;
-          saveState();
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        };
-
-        li.innerHTML = `
-          <div class="step-badge">${isDone ? "✓" : step.id}</div>
-          <div class="step-nav-text">
-            <div class="step-nav-title">${step.shortTitle}</div>
-            <div class="step-nav-tag">${step.navTag}</div>
-          </div>
-        `;
-
-        navs[step.phase].appendChild(li);
-      });
-
-      const totalDone = doneByPhase[1] + doneByPhase[2] + doneByPhase[3];
-      document.getElementById("phase1Count").textContent = `${doneByPhase[1]}/${totalByPhase[1]}`;
-      document.getElementById("phase2Count").textContent = `${doneByPhase[2]}/${totalByPhase[2]}`;
-      document.getElementById("phase3Count").textContent = `${doneByPhase[3]}/${totalByPhase[3]}`;
-      document.getElementById("progressText").textContent = `${totalDone}/${STEPS.length}`;
-      document.getElementById("progressBar").style.width = `${Math.round((totalDone / STEPS.length) * 100)}%`;
+    function copyEl(el, text, msg) {
+      copyText(text, msg || "已复制到剪贴板！");
     }
 
-    function renderMainCard() {
+    function copyCodeBlock(btn, encodedText) {
+      const text = decodeURIComponent(encodedText);
+      copyText(text, "内容已复制，可直接去粘贴！");
+      const old = btn.textContent;
+      btn.textContent = "✓ 已复制";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = old;
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    function toggleWrap(btn) {
+      const body = btn.closest(".code-card").querySelector(".code-card-body");
+      body.classList.toggle("nowrap");
+      btn.textContent = body.classList.contains("nowrap") ? "开启换行" : "自动换行";
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function toggleSidebar() {
+      if (window.innerWidth <= 820) {
+        document.body.classList.toggle("mobile-drawer-open");
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+    }
+
+    function closeMobileDrawer() {
+      document.body.classList.remove("mobile-drawer-open");
+    }
+
+    function scrollToVerify() {
+      const el = document.getElementById("verifyAnchor");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function goToStep(id) {
+      state.currentStep = id;
+      saveState();
+      closeMobileDrawer();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleStepDone(id) {
+      state.doneSteps[id] = !state.doneSteps[id];
+      saveState();
+      renderAll();
+      showToast(state.doneSteps[id] ? "✓ 已标记本节学完！" : "已取消本节完成标记");
+    }
+
+    function toggleSubStep(key) {
+      state.subDone[key] = !state.subDone[key];
+      saveState();
+      renderArticle();
+    }
+
+    function toggleCheck(key, stepId) {
+      state.checks[key] = !state.checks[key];
+      const step = STEPS.find((s) => s.id === stepId);
+      if (step && step.checks.every((_, i) => !!state.checks[`${stepId}_${i}`])) {
+        state.doneSteps[stepId] = true;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function changeGroupCount(delta) {
+      state.groupCount = Math.max(0, (state.groupCount || 0) + delta);
+      saveState();
+      renderArticle();
+    }
+
+    function renderCodeBox(label, content) {
+      const encoded = encodeURIComponent(content);
+      return `
+        <div class="code-card">
+          <div class="code-card-head">
+            <span class="code-card-label">${label}</span>
+            <div class="code-card-actions">
+              <button class="code-tool-btn" onclick="toggleWrap(this)">自动换行</button>
+              <button class="code-tool-btn" onclick="copyCodeBlock(this, '${encoded}')">复制</button>
+            </div>
+          </div>
+          <div class="code-card-body">${escapeHtml(content)}</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderSidebar() {
+      const total = STEPS.length;
+      const doneCount = STEPS.filter((s) => !!state.doneSteps[s.id]).length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      document.getElementById("progressPct").textContent = pct + "%";
+      document.getElementById("progressFraction").textContent = `${doneCount} / ${total}`;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("sidebarFooterStat").textContent = `${doneCount} / ${total} 已学完`;
+
+      let html = "";
+      [1, 2, 3].forEach((p) => {
+        const list = STEPS.filter((s) => s.phase === p);
+        html += `
+          <div class="phase-group">
+            <div class="phase-heading">${PHASE_META[p].name}</div>
+            <ul class="toc-list">
+              ${list.map((s) => {
+                const isActive = s.id === state.currentStep;
+                const isDone = !!state.doneSteps[s.id];
+                return `
+                  <li class="toc-item ${isActive ? "active has-badge" : ""} ${isDone ? "done" : ""}" onclick="goToStep(${s.id})">
+                    ${isActive ? `<span class="last-read-badge">当前在学</span>` : ""}
+                    <div class="toc-main">
+                      <div class="toc-title">${s.shortTitle}</div>
+                      <div class="toc-sub"><span>${s.navSub}</span></div>
+                    </div>
+                    <span class="toc-check" title="${isDone ? "已学完" : "未学完"}">✓</span>
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          </div>
+        `;
+      });
+      document.getElementById("sidebarNav").innerHTML = html;
+    }
+
+    function renderArticle() {
       const step = STEPS.find((s) => s.id === state.currentStep) || STEPS[0];
+      const idx = STEPS.findIndex((s) => s.id === step.id);
+      const prevStep = idx > 0 ? STEPS[idx - 1] : null;
+      const nextStep = idx < STEPS.length - 1 ? STEPS[idx + 1] : null;
       const isDone = !!state.doneSteps[step.id];
-      const card = document.getElementById("stepCard");
 
       let contactsHtml = "";
       if (step.contacts && step.contacts.length) {
         contactsHtml = `
-          <div>
-            <div class="section-title">🤝 优先添加以下两位老师</div>
+          <div class="section-block">
+            <div class="section-h2">👥 核心对接老师</div>
             <div class="contact-grid">
               ${step.contacts.map((c) => `
                 <div class="contact-card">
@@ -2283,134 +2469,28 @@
         `;
       }
 
-      let guidesHtml = "";
-      if (step.guides && step.guides.length) {
-        guidesHtml = `
-          <div>
-            <div class="section-title">🧭 操作指引</div>
-            <ul class="guide-list">
-              ${step.guides.map((g, idx) => `
-                <li>
-                  <span class="guide-num">${idx + 1}</span>
-                  <span>${g}</span>
-                </li>
-              `).join("")}
-            </ul>
-          </div>
-        `;
-      }
-
       let resourcesHtml = "";
       if (step.resources && step.resources.length) {
-        const items = step.resources.map((r, idx) => `
-          <div class="resource-card ${r.highlight ? "highlight" : ""}">
-            <div class="resource-name">${r.name}</div>
-            <div class="copy-url-box" title="点击直接复制网址" onclick="copyResourceEl(this, ${step.id}, ${idx})">
-              <span class="copy-url-text">${r.url}</span>
-              <span class="copy-badge">📋 点击复制</span>
-            </div>
-            <div class="resource-actions">
-              <a class="resource-footer-link" href="${r.url}" target="_blank" rel="noopener noreferrer">或者点此直接在新标签打开 ↗</a>
-            </div>
-          </div>
-        `).join("");
-
         resourcesHtml = `
-          <div>
-            <div class="section-title">📋 核心网址（点击下方文本框即可一键复制）</div>
-            <div class="resource-grid">${items}</div>
-          </div>
-        `;
-      }
-
-      let tableHtml = "";
-      if (step.accountTable && step.accountTable.length) {
-        tableHtml = `
-          <div>
-            <div class="section-title">🧾 账号 4 项信息对照表（实操时请填入你购买收到的对应信息）</div>
-            <div class="info-table-wrap">
-              <table class="info-table">
-                <thead>
-                  <tr>
-                    <th style="width:54px">序号</th>
-                    <th style="width:165px">字段名称</th>
-                    <th>格式示例（已打码）</th>
-                    <th>说明与用途</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${step.accountTable.map((row) => `
-                    <tr>
-                      <td><strong>${row.idx}</strong></td>
-                      <td><strong>${row.name}</strong></td>
-                      <td><span class="code-inline">${row.sample}</span></td>
-                      <td>${row.desc}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-
-      let substepsHtml = "";
-      if (step.substeps && step.substeps.length) {
-        const subDoneCount = step.substeps.filter((_, idx) => !!state.subDone[`${step.id}_${idx}`]).length;
-        const cards = step.substeps.map((sub, idx) => {
-          const key = `${step.id}_${idx}`;
-          const sDone = !!state.subDone[key];
-          const noteHtml = sub.note ? `<div class="substep-note ${sub.noteType || "tip"}">${sub.note}</div>` : "";
-          const subPromptHtml = sub.promptBox ? `
-            <div class="prompt-box" style="margin-top:12px" title="点击整段文本即可一键复制" onclick="copySubPromptEl(this, ${step.id}, ${idx})">
-              <div class="prompt-header">
-                <span>${sub.promptBox.label}</span>
-                <span class="prompt-copy-tag">📋 点击下方文本即可复制</span>
-              </div>
-              <div class="prompt-text">${sub.promptBox.content}</div>
-            </div>
-          ` : "";
-          let imgsHtml = "";
-          if (sub.images && sub.images.length) {
-            const figList = sub.images.map((imgObj) => {
-              const src = EMBEDDED_IMAGES[imgObj.key];
-              if (!src) return "";
-              return `
-                <figure class="substep-figure">
-                  <img loading="lazy" src="${src}" alt="${sub.title}" onclick="openLightbox(this.src)" />
-                  <figcaption class="substep-figcaption">${imgObj.caption || "点击图片查看大图"}</figcaption>
-                </figure>
-              `;
-            }).join("");
-            imgsHtml = sub.imageLayout === "grid" ? `<div class="substep-figure-grid">${figList}</div>` : figList;
-          }
-          return `
-            <div class="substep-card ${sDone ? "subdone" : ""}">
-              <div class="substep-head">
-                <div class="substep-head-left">
-                  <span class="substep-pill">${sub.code}</span>
-                  <span class="substep-title">${sub.title}</span>
+          <div class="section-block">
+            <div class="section-h2">🔗 本节核心入口（点文本框可一键复制）</div>
+            <div class="resource-list">
+              ${step.resources.map((r) => `
+                <div class="resource-card ${r.highlight ? "highlight" : ""}">
+                  <div class="resource-top">
+                    <div class="resource-name">${r.name}</div>
+                    ${r.codeValue ? `<span class="resource-meta-badge" onclick="copyText('${r.codeValue}', '${r.codeLabel} ${r.codeValue} 已复制！')">🔑 ${r.codeLabel}：${r.codeValue}（点我复制）</span>` : ""}
+                  </div>
+                  <div class="resource-url-row">
+                    <div class="copy-url-box" onclick="copyText('${r.url}', '网址已复制！')">
+                      <span class="copy-url-text">${r.url}</span>
+                      <span class="copy-badge">📋 复制</span>
+                    </div>
+                    <a class="open-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer">直接打开 ↗</a>
+                  </div>
                 </div>
-                <button class="substep-check-btn" onclick="toggleSubStep('${key}')">
-                  ${sDone ? "✓ 已做完" : "标记完成"}
-                </button>
-              </div>
-              <div class="substep-body">
-                <ul>
-                  ${sub.items.map((it) => `<li>${it}</li>`).join("")}
-                </ul>
-                ${subPromptHtml}
-                ${noteHtml}
-                ${imgsHtml}
-              </div>
+              `).join("")}
             </div>
-          `;
-        }).join("");
-
-        substepsHtml = `
-          <div>
-            <div class="section-title">📖 保姆级图文详细操作步骤（小步进度 ${subDoneCount}/${step.substeps.length}）</div>
-            <div class="substeps-list">${cards}</div>
           </div>
         `;
       }
@@ -2418,29 +2498,96 @@
       let promptHtml = "";
       if (step.promptBox) {
         promptHtml = `
-          <div class="prompt-box" title="点击整段文本即可一键复制" onclick="copyPromptEl(this, ${step.id})">
-            <div class="prompt-header">
-              <span>${step.promptBox.label}</span>
-              <span class="prompt-copy-tag">📋 点击下方文本即可复制</span>
+          <div class="section-block">
+            ${renderCodeBox(step.promptBox.label, step.promptBox.content)}
+          </div>
+        `;
+      }
+
+      let guidesHtml = "";
+      if (step.guides && step.guides.length) {
+        guidesHtml = `
+          <div class="section-block">
+            <div class="section-h2">🎯 核心操作要点</div>
+            <ul class="guide-list">
+              ${step.guides.map((g, i) => `
+                <li>
+                  <span class="guide-num">${i + 1}</span>
+                  <div>${g}</div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      let substepsHtml = "";
+      if (step.substeps && step.substeps.length) {
+        const subDoneCount = step.substeps.filter((_, i) => !!state.subDone[`${step.id}_${i}`]).length;
+        substepsHtml = `
+          <div class="section-block">
+            <div class="section-h2">📖 跟着做：保姆级图文步骤（${subDoneCount}/${step.substeps.length}）</div>
+            <div class="substeps-list">
+              ${step.substeps.map((sub, i) => {
+                const key = `${step.id}_${i}`;
+                const sDone = !!state.subDone[key];
+                const subPrompt = sub.promptBox ? renderCodeBox(sub.promptBox.label, sub.promptBox.content) : "";
+                const subNote = sub.note ? `<div class="substep-note ${sub.noteType || "tip"}">${sub.note}</div>` : "";
+                let imgsHtml = "";
+                if (sub.images && sub.images.length) {
+                  const figList = sub.images.map((imgObj) => {
+                    const src = EMBEDDED_IMAGES[imgObj.key];
+                    if (!src) return "";
+                    return `
+                      <figure class="substep-figure">
+                        <img loading="lazy" src="${src}" alt="${sub.title}" onclick="openLightbox(this.src)" />
+                        <figcaption class="substep-figcaption">${imgObj.caption || "点击图片查看大图"}</figcaption>
+                      </figure>
+                    `;
+                  }).join("");
+                  imgsHtml = sub.imageLayout === "grid" ? `<div class="substep-figure-grid">${figList}</div>` : figList;
+                }
+                return `
+                  <div class="substep-card ${sDone ? "subdone" : ""}">
+                    <div class="substep-head">
+                      <div class="substep-head-left">
+                        <span class="substep-pill">${sub.code}</span>
+                        <span class="substep-title">${sub.title}</span>
+                      </div>
+                      <button class="substep-check-btn" onclick="toggleSubStep('${key}')">
+                        ${sDone ? "✓ 已做完" : "标记完成"}
+                      </button>
+                    </div>
+                    <div class="substep-body">
+                      <ul>${sub.items.map((it) => `<li>${it}</li>`).join("")}</ul>
+                      ${subPrompt}
+                      ${subNote}
+                      ${imgsHtml}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
             </div>
-            <div class="prompt-text">${step.promptBox.content}</div>
           </div>
         `;
       }
 
       let counterHtml = "";
       if (step.hasGroupCounter) {
-        const ok = state.groupCount >= 10;
+        const cnt = state.groupCount || 0;
+        const ok = cnt >= 10;
         counterHtml = `
-          <div class="counter-box">
-            <div class="counter-info">
-              <h4>📊 我的 PPT 接单群计数器 ${ok ? "（🎉 已达标！）" : "（目标：至少 10 个）"}</h4>
-              <p>${ok ? "太棒了！接单群数量已满足要求，还可以继续滚雪球买群扩大渠道。" : `目前还差 ${10 - state.groupCount} 个群，先找助理【${CONFIG.assistantName}】拉 2~3 个优质种子群，再按上方攻略在群里 1~2 元买群即可快速凑齐！`}</p>
-            </div>
-            <div class="counter-controls">
-              <button class="counter-btn" onclick="changeGroupCount(-1)">−</button>
-              <div class="counter-val ${ok ? "ok" : ""}">${state.groupCount} / 10</div>
-              <button class="counter-btn" onclick="changeGroupCount(1)">+</button>
+          <div class="section-block">
+            <div class="counter-box">
+              <div class="counter-info">
+                <h4>📊 我的 PPT 接单群计数器 ${ok ? "（🎉 已达标！）" : "（目标：至少 10 个）"}</h4>
+                <p>${ok ? "太棒了！接单群数量已达标，还可以继续滚雪球买群扩大渠道。" : `目前还差 ${10 - cnt} 个群，先找助理【${CONFIG.assistantName}】拉 2~3 个优质种子群，再按上方攻略在群里 1~2 元买群即可快速凑齐！`}</p>
+              </div>
+              <div class="counter-controls">
+                <button class="counter-btn" onclick="changeGroupCount(-1)">−</button>
+                <div class="counter-val ${ok ? "ok" : ""}">${cnt} / 10</div>
+                <button class="counter-btn" onclick="changeGroupCount(1)">+</button>
+              </div>
             </div>
           </div>
         `;
@@ -2448,237 +2595,157 @@
 
       let calloutHtml = "";
       if (step.callout) {
-        const cls = step.callout.type === "warning" ? "callout-warning" : "callout-info";
-        const icon = step.callout.type === "warning" ? "⚠️" : "💡";
+        const cls = step.callout.type === "warning" ? "warn" : "tip";
         calloutHtml = `
-          <div class="callout ${cls}">
-            <span>${icon}</span>
-            <span>${step.callout.text}</span>
+          <div class="section-block">
+            <div class="substep-note ${cls}" style="margin-top:0; font-size:14.2px;">${step.callout.text}</div>
           </div>
         `;
       }
 
-      const checksHtml = step.checks.map((c, idx) => {
-        const key = `${step.id}_${idx}`;
-        const checked = !!state.checks[key];
-        return `
-          <label class="check-item ${checked ? "checked" : ""}">
-            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${key}', ${step.id})" />
-            <span>${c}</span>
-          </label>
+      let verifyHtml = "";
+      if (step.verifyText) {
+        verifyHtml = `
+          <div class="verify-box" id="verifyAnchor">
+            <span class="verify-icon">✅</span>
+            <div><strong>做完检查：</strong>${step.verifyText}</div>
+          </div>
         `;
-      }).join("");
+      }
 
-      const hasPrev = step.id > 1;
-      const hasNext = step.id < STEPS.length;
-
-      card.innerHTML = `
-        <div class="card-header">
-          <div class="card-meta">
-            <span class="phase-chip phase-${step.phase}">
-              ${PHASE_NAMES[step.phase]} · STEP ${step.id}/${STEPS.length}
-            </span>
-            <span class="status-chip ${isDone ? "done" : ""}">
-              ${isDone ? "✅ 本步已完成" : "⏳ 待完成"}
-            </span>
+      let troubleshootHtml = "";
+      if (step.troubleshoot && step.troubleshoot.length) {
+        troubleshootHtml = `
+          <div class="troubleshoot-box">
+            <div class="troubleshoot-title">卡住了 / 做不对？按顺序试这几步：</div>
+            <ul class="troubleshoot-list">
+              ${step.troubleshoot.map((t) => `<li>${t}</li>`).join("")}
+            </ul>
           </div>
-          <h1 class="card-title">${step.title}</h1>
-          <p class="card-summary">${step.summary}</p>
+        `;
+      }
+
+      let checksHtml = "";
+      if (step.checks && step.checks.length) {
+        checksHtml = `
+          <div class="checklist-wrap">
+            <div class="checklist-title">☑️ 本节完成自检（全部勾选自动标记本节已学完）</div>
+            ${step.checks.map((c, i) => {
+              const key = `${step.id}_${i}`;
+              const checked = !!state.checks[key];
+              return `
+                <label class="check-item ${checked ? "checked" : ""}">
+                  <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${key}', ${step.id})" />
+                  <span>${c}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const html = `
+        <div class="breadcrumb">
+          <span>${PHASE_META[step.phase].short}</span>
+          <span class="sep">&gt;</span>
+          <span class="current">${step.shortTitle}</span>
         </div>
 
-        <div class="card-body">
-          ${contactsHtml}
-          ${promptHtml}
-          ${resourcesHtml}
-          ${guidesHtml}
-          ${tableHtml}
-          ${substepsHtml}
-          ${counterHtml}
-          ${calloutHtml}
-
+        <div class="hero-banner">
           <div>
-            <div class="section-title">✅ 本步完成自检（勾选后自动保存）</div>
-            <div class="checklist">${checksHtml}</div>
+            <div class="hero-banner-title">AI PPT 实战营 · 行动实战手册</div>
+            <div class="hero-banner-sub">在线实时更新版 · 完整 27 张高清实操图 · 自动保存进度</div>
           </div>
+          <span class="hero-banner-tag">第 ${step.id} / ${STEPS.length} 节</span>
         </div>
 
-        <div class="card-footer">
-          <div>
-            ${hasPrev ? `<button class="btn btn-outline" onclick="goStep(${step.id - 1})">← 上一步</button>` : `<span style="font-size:12.5px; color:var(--text-muted)">第一步起点</span>`}
-          </div>
-          <div class="footer-right">
-            <button class="btn btn-outline" onclick="toggleDone(${step.id})">
-              ${isDone ? "取消完成标记" : "仅标记为已完成"}
+        <h1 class="article-h1">${step.title}</h1>
+        <p class="article-lead">${step.summary}</p>
+
+        ${contactsHtml}
+        ${resourcesHtml}
+        ${promptHtml}
+        ${guidesHtml}
+        ${substepsHtml}
+        ${counterHtml}
+        ${calloutHtml}
+        ${verifyHtml}
+        ${troubleshootHtml}
+        ${checksHtml}
+
+        <div class="copyright-note">
+          © 本手册仅供 AI PPT 实战营内部学员使用。未经许可，请勿转载、传播或对外分享。报错先截图问 AI，卡住随时在群里 @我叫易燃，每晚集中回复。
+        </div>
+
+        <div class="chapter-nav-card">
+          <div class="chapter-nav-btns">
+            <button class="nav-btn" ${prevStep ? `onclick="goToStep(${prevStep.id})"` : "disabled"}>上一节</button>
+            <button class="nav-btn primary-done ${isDone ? "is-done" : ""}" onclick="toggleStepDone(${step.id})">
+              ${isDone ? "✓ 已学完" : "标记已学完"}
             </button>
-            ${
-              hasNext
-                ? `<button class="btn btn-primary" onclick="completeAndNext(${step.id})">完成并进入下一步 →</button>`
-                : `<button class="btn btn-success" onclick="completeAllAndReport(${step.id})">🎉 完成全部步骤并生成汇报</button>`
-            }
+            <button class="nav-btn" ${nextStep ? `onclick="goToStep(${nextStep.id})"` : "disabled"}>下一节</button>
+          </div>
+          <div class="chapter-nav-meta">
+            ${nextStep ? `下一节预告：${nextStep.shortTitle}` : "🎉 已到达最后一节，点击右上角「生成群汇报」报备开单吧！"}
           </div>
         </div>
       `;
+
+      document.getElementById("articleContainer").innerHTML = html;
     }
 
-    function copyResourceEl(el, stepId, idx) {
-      const step = STEPS.find((s) => s.id === stepId);
-      if (step && step.resources && step.resources[idx]) {
-        copyEl(el, step.resources[idx].url, "网址已复制，可直接去浏览器粘贴！");
-      }
+    function openSearchModal() {
+      document.getElementById("searchModal").classList.add("open");
+      const inp = document.getElementById("searchInput");
+      inp.value = "";
+      runSearch("");
+      setTimeout(() => inp.focus(), 60);
     }
 
-    function copyPromptEl(el, stepId) {
-      const step = STEPS.find((s) => s.id === stepId);
-      if (step && step.promptBox) {
-        copyEl(el, step.promptBox.content, "指令已复制，直接粘贴发给 WorkBuddy 即可！");
-      }
-    }
-
-    function copySubPromptEl(el, stepId, subIdx) {
-      const step = STEPS.find((s) => s.id === stepId);
-      if (step && step.substeps && step.substeps[subIdx] && step.substeps[subIdx].promptBox) {
-        copyEl(el, step.substeps[subIdx].promptBox.content, "指令已复制，直接粘贴发给 WorkBuddy 或其他 Agent 即可！");
-      }
-    }
-
-    function toggleSubStep(key) {
-      state.subDone[key] = !state.subDone[key];
-      saveState();
-      renderAll();
-    }
-
-    function changeGroupCount(delta) {
-      state.groupCount = Math.max(0, (state.groupCount || 0) + delta);
-      if (state.groupCount >= 10) {
-        state.checks["8_0"] = true;
-      }
-      saveState();
-      renderAll();
-    }
-
-    function toggleCheck(key, stepId) {
-      state.checks[key] = !state.checks[key];
-      const step = STEPS.find((s) => s.id === stepId);
-      if (step) {
-        const allChecked = step.checks.every((_, idx) => !!state.checks[`${stepId}_${idx}`]);
-        if (allChecked) state.doneSteps[stepId] = true;
-      }
-      saveState();
-      renderAll();
-    }
-
-    function toggleDone(stepId) {
-      state.doneSteps[stepId] = !state.doneSteps[stepId];
-      if (state.doneSteps[stepId]) {
-        const step = STEPS.find((s) => s.id === stepId);
-        step.checks.forEach((_, idx) => (state.checks[`${stepId}_${idx}`] = true));
-      }
-      saveState();
-      renderAll();
-    }
-
-    function goStep(stepId) {
-      state.currentStep = stepId;
-      saveState();
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function completeAndNext(stepId) {
-      const step = STEPS.find((s) => s.id === stepId);
-      state.doneSteps[stepId] = true;
-      if (step) {
-        step.checks.forEach((_, idx) => (state.checks[`${stepId}_${idx}`] = true));
-        if (step.substeps) {
-          step.substeps.forEach((_, idx) => (state.subDone[`${stepId}_${idx}`] = true));
-        }
-      }
-      if (stepId < STEPS.length) {
-        state.currentStep = stepId + 1;
-      }
-      saveState();
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast(`第 ${stepId} 步已完成，进入下一步！`);
-    }
-
-    function completeAllAndReport(stepId) {
-      const step = STEPS.find((s) => s.id === stepId);
-      state.doneSteps[stepId] = true;
-      if (step) {
-        step.checks.forEach((_, idx) => (state.checks[`${stepId}_${idx}`] = true));
-      }
-      saveState();
-      renderAll();
-      openReportModal();
-    }
-
-    function resetProgress() {
-      if (!confirm("确定要清空当前所有勾选进度并从第 1 步重新开始吗？")) return;
-      state = {
-        currentStep: 1,
-        doneSteps: {},
-        subDone: {},
-        checks: {},
-        groupCount: 0,
-        studentName: state.studentName || ""
-      };
-      saveState();
-      renderAll();
-      showToast("已重置全部进度");
-    }
-
-    function buildReportText() {
-      const name = (state.studentName || "").trim();
-      const header = name ? `【入营准备进度汇报｜${name}】` : `【入营准备进度汇报】`;
-      const p1Lines = STEPS.filter((s) => s.phase === 1).map(
-        (s, idx) => `${state.doneSteps[s.id] ? "✅" : "⬜"} ${idx + 1}. ${s.shortTitle}`
-      );
-      const p2Lines = STEPS.filter((s) => s.phase === 2).map(
-        (s, idx) => `${state.doneSteps[s.id] ? "✅" : "⬜"} ${idx + 1}. ${s.shortTitle}`
-      );
-      const p3Lines = STEPS.filter((s) => s.phase === 3).map((s, idx) => {
-        const extra = s.hasGroupCounter ? `（当前已进 ${state.groupCount} 个群）` : "";
-        return `${state.doneSteps[s.id] ? "✅" : "⬜"} ${idx + 1}. ${s.shortTitle}${extra}`;
-      });
-      const doneTotal = STEPS.filter((s) => state.doneSteps[s.id]).length;
-
-      return [
-        header,
-        `总进度：${doneTotal}/${STEPS.length}`,
-        "",
-        "一、入营建联：",
-        ...p1Lines,
-        "",
-        "二、电脑环境准备：",
-        ...p2Lines,
-        "",
-        "三、下一步接单准备：",
-        ...p3Lines,
-        "",
-        doneTotal === STEPS.length ? "🎉 已全部准备就绪，随时可以开始接单！" : "📌 正在按步骤推进中，如有问题随时在群里沟通~"
-      ].join("\n");
+    function openHelpModal() {
+      document.getElementById("helpModal").classList.add("open");
     }
 
     function openReportModal() {
-      document.getElementById("studentNameInput").value = state.studentName || "";
-      updateReportText();
+      const doneList = STEPS.filter((s) => !!state.doneSteps[s.id]);
+      const pendingList = STEPS.filter((s) => !state.doneSteps[s.id]);
+      const text = [
+        "【AI PPT 入营准备进度汇报】",
+        `已完成：${doneList.length} / ${STEPS.length} 节（${Math.round((doneList.length / STEPS.length) * 100)}%）`,
+        `当前 PPT 接单群数量：${state.groupCount || 0} 个`,
+        doneList.length ? `✅ 已学完：${doneList.map((s) => s.shortTitle).join("、")}` : "",
+        pendingList.length ? `⏳ 待完成：${pendingList.map((s) => s.shortTitle).join("、")}` : "🎉 全部入营准备已完成，随时准备接单！"
+      ].filter(Boolean).join("\n");
+      document.getElementById("reportPreview").value = text;
       document.getElementById("reportModal").classList.add("open");
     }
 
-    function closeReportModal() {
-      document.getElementById("reportModal").classList.remove("open");
-    }
-
-    function updateReportText() {
-      state.studentName = document.getElementById("studentNameInput").value;
-      saveState();
-      document.getElementById("reportPreview").value = buildReportText();
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
     function copyReportText() {
-      const text = document.getElementById("reportPreview").value;
-      copyText(text, "汇报文案已复制，可以直接发到微信群啦！");
+      copyText(document.getElementById("reportPreview").value, "汇报文案已复制，可以直接发到交付小群啦！");
+    }
+
+    function runSearch(q) {
+      const kw = (q || "").trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      const matched = STEPS.filter((s) => {
+        if (!kw) return true;
+        const blob = JSON.stringify(s).toLowerCase();
+        return blob.includes(kw);
+      });
+      if (!matched.length) {
+        box.innerHTML = `<div style="padding:18px; text-align:center; color:#9ca3af; font-size:13.5px;">没有找到包含「${escapeHtml(kw)}」的内容，换个词试试～</div>`;
+        return;
+      }
+      box.innerHTML = matched.map((s) => `
+        <div class="search-item" onclick="closeModal('searchModal'); goToStep(${s.id})">
+          <div class="search-item-title">${s.shortTitle}</div>
+          <div class="search-item-snippet">${s.summary}</div>
+        </div>
+      `).join("");
     }
 
     function renderPrintView() {
@@ -2686,7 +2753,7 @@
       const htmlSteps = STEPS.map((s) => {
         let detail = "";
         if (s.promptBox) {
-          detail += `<p style="margin-top:6px;"><strong>WorkBuddy 提示词：</strong>${s.promptBox.content}</p>`;
+          detail += `<p style="margin-top:6px;"><strong>复制指令：</strong>${escapeHtml(s.promptBox.content)}</p>`;
         }
         if (s.guides && s.guides.length) {
           detail += `<ul>${s.guides.map((g) => `<li>${g}</li>`).join("")}</ul>`;
@@ -2701,7 +2768,7 @@
               <div style="margin-top:8px; padding-top:6px; border-top:1px dashed #e2e8f0;">
                 <strong>${sub.code}：${sub.title}</strong>
                 <ul>${sub.items.map((it) => `<li>${it}</li>`).join("")}</ul>
-                ${sub.promptBox ? `<p style="margin-top:4px;"><strong>提示词：</strong>${sub.promptBox.content}</p>` : ""}
+                ${sub.promptBox ? `<p style="margin-top:4px;"><strong>提示词：</strong>${escapeHtml(sub.promptBox.content)}</p>` : ""}
                 ${sub.note ? `<p style="margin-top:4px; color:#92400e;">${sub.note}</p>` : ""}
                 ${imgs}
               </div>
@@ -2710,17 +2777,18 @@
         }
         return `
           <div class="print-step">
-            <h3>[${PHASE_NAMES[s.phase]}] ${s.title}</h3>
+            <h3>[${PHASE_META[s.phase].short}] ${s.title}</h3>
             <p>${s.summary}</p>
             ${detail}
+            ${s.verifyText ? `<p style="margin-top:8px; color:#1d4ed8;"><strong>做完检查：</strong>${s.verifyText}</p>` : ""}
           </div>
         `;
       }).join("");
 
       container.innerHTML = `
-        <div class="print-header">
-          <h1>${CONFIG.title}</h1>
-          <p style="font-size:13px; color:#475569; margin-top:4px;">完整离线图文版：包含入营建联、豆包/WorkBuddy/UU远程下载、网络部署保姆级8步（12图）、Gemini账号购买与Google 2FA登录7步（7图）、WeChatBridge微信流安装与图文教学（5图）、易燃哥资料包导入及接单对接全流程。</p>
+        <div style="margin-bottom:20px; border-bottom:2px solid #111827; padding-bottom:10px;">
+          <h1>${CONFIG.title}（GPT + Codex 桌面端版）</h1>
+          <p style="font-size:13px; color:#4b5563; margin-top:4px;">完整图文版：涵盖入营建联、豆包/WorkBuddy/UU远程、微信流、网络配置、GPT 购买登录、Codex 桌面端安装、下篇 v4 环境包与 1000 份视觉案例库、种子群+买群攻略及商单交付全流程。</p>
         </div>
         ${htmlSteps}
       `;
@@ -2731,11 +2799,23 @@
       window.print();
     }
 
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === "Escape") {
+        closeModal("searchModal");
+        closeModal("helpModal");
+        closeModal("reportModal");
+        closeLightbox();
+      }
+    });
+
     function renderAll() {
       document.title = CONFIG.title + "（在线实时版）";
       document.getElementById("appTitle").textContent = CONFIG.title;
       renderSidebar();
-      renderMainCard();
+      renderArticle();
     }
 
     renderAll();
